@@ -121,8 +121,11 @@
         </div>
         <div class="campo">
           <label for="telefono">Teléfono</label>
-          <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required pattern="(?=(?:\D*\d){8,15}\D*$)[0-9+ ]+" aria-describedby="error-telefono">
-          <small class="error" id="error-telefono">Escribe un teléfono válido, por ejemplo +56 9 1234 5678.</small>
+          <div class="tel">
+            <span aria-hidden="true">+56</span>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel-national" placeholder="912345678" inputmode="numeric" required pattern="\d{9}" aria-describedby="error-telefono">
+          </div>
+          <small class="error" id="error-telefono">Escribe un teléfono válido, de 9 números, por ejemplo 912345678.</small>
         </div>
         <div class="campo">
           <label for="correo">Correo electrónico</label>

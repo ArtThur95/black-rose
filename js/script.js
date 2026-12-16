@@ -27,7 +27,13 @@ function permitirSolo(id, prohibidos) {
   });
 }
 permitirSolo("nombre", /[^\p{L}\p{M}' .-]/gu);
-permitirSolo("telefono", /[^0-9+ ]/g);
+// Teléfono: el +56 va fuera del campo; aquí entran solo 9 números
+const telefono = document.getElementById("telefono");
+telefono.addEventListener("input", () => {
+  let digitos = telefono.value.replace(/\D/g, "");
+  if (digitos.length >= 11 && digitos.startsWith("56")) digitos = digitos.slice(2);
+  telefono.value = digitos.slice(0, 9);
+});
 
 // Año del pie de página
 document.getElementById("anio").textContent = new Date().getFullYear();

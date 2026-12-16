@@ -533,7 +533,22 @@ input:user-invalid {
   border-color: var(--rojo);
 }
 
-input:user-invalid + .error {
+.tel {
+  display: flex;
+  gap: 8px;
+}
+
+.tel span {
+  display: grid;
+  place-items: center;
+  padding: 0 12px;
+  border: 2px solid var(--tinta);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+input:user-invalid + .error,
+.tel:has(input:user-invalid) + .error {
   display: block;
 }
 
