@@ -1,0 +1,6 @@
+.DS_Store
+._*
+.vscode/
+.env*
+.vercel
+node_modules/

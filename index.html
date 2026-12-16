@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Corte · Barbería de barrio</title>
+  <meta name="description" content="Barbería de barrio: cortes, barba y afeitado a navaja. Pide tu hora.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💈</text></svg>">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- ENCABEZADO: logo y menú -->
+  <header>
+    <a class="logo" href="#inicio"><span class="poste" aria-hidden="true"></span>El Corte</a>
+    <button id="menu-boton" aria-expanded="false" aria-controls="menu">Menú</button>
+    <nav id="menu">
+      <a href="#precios">Precios</a>
+      <a href="#local">El local</a>
+      <a href="#horario">Horario</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="boton" href="#contacto">Pedir hora</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PORTADA -->
+    <section id="inicio" class="portada">
+      <div>
+        <p id="estado" class="chapa">Barbería de barrio</p>
+        <h1>Sal <em>filete</em> de la silla</h1>
+        <p class="bajada">Tijera, navaja y toalla caliente. Te sientas, conversamos lo que quieres y recién ahí cortamos.</p>
+        <a class="boton" href="#contacto">Reservar mi hora</a>
+        <a class="enlace" href="#precios">Ver precios</a>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=70&auto=format&fit=crop" width="900" height="1347" alt="Barbero tatuado perfilando el pelo de un cliente con navaja">
+        <span class="sello" aria-hidden="true">Navaja<br>y toalla<br>caliente</span>
+      </figure>
+    </section>
+
+    <!-- FRANJA QUE SE DESPLAZA -->
+    <div class="franja" aria-hidden="true"><p><span>Corte clásico ✂ Degradado ✂ Barba ✂ Afeitado a navaja ✂ Niños ✂ Sin apuro ✂ Corte clásico ✂ Degradado ✂ Barba ✂ Afeitado a navaja ✂ Niños ✂ Sin apuro ✂ </span><span>Corte clásico ✂ Degradado ✂ Barba ✂ Afeitado a navaja ✂ Niños ✂ Sin apuro ✂ Corte clásico ✂ Degradado ✂ Barba ✂ Afeitado a navaja ✂ Niños ✂ Sin apuro ✂ </span></p></div>
+
+    <!-- PRECIOS -->
+    <section id="precios" class="precios">
+      <div class="pizarra">
+        <h2>Nuestros servicios</h2>
+        <p>Toca un servicio para reservarlo.</p>
+        <ul>
+          <li><button data-servicio="Corte de pelo"><span><b>Corte de pelo</b><small>Tijera o máquina, con lavado</small></span><strong>$12.000</strong></button></li>
+          <li><button data-servicio="Barba"><span><b>Barba</b><small>Perfilado, recorte y aceite</small></span><strong>$8.000</strong></button></li>
+          <li><button data-servicio="Corte + barba"><span><b>Corte + barba</b><small>El combo de la casa</small></span><strong>$18.000</strong></button></li>
+          <li><button data-servicio="Afeitado a navaja"><span><b>Afeitado a navaja</b><small>Con toalla caliente</small></span><strong>$10.000</strong></button></li>
+          <li><button data-servicio="Corte niño"><span><b>Corte niño</b><small>Hasta 12 años, con paciencia</small></span><strong>$9.000</strong></button></li>
+        </ul>
+      </div>
+      <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=70&auto=format&fit=crop" width="900" height="600" loading="lazy" alt="Máquinas, tijeras y peine sobre una mesa de pizarra">
+    </section>
+
+    <!-- FOTOS DEL LOCAL -->
+    <section id="local">
+      <h2>El local</h2>
+      <p class="intro">Sillones de cuero, pared de ladrillo y buena conversa.</p>
+      <div class="galeria">
+        <figure class="ancha"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=70&auto=format&fit=crop" loading="lazy" alt="Sillón de barbero de cuero negro junto a una pared de ladrillo"><figcaption>Tu silla</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1657105052497-f996284ffff8?w=700&q=70&auto=format&fit=crop" loading="lazy" alt="Barbero cortando con tijeras de entresacar y peine"><figcaption>A pulso</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?w=700&q=70&auto=format&fit=crop" loading="lazy" alt="Barbero recortando una barba con tijeras"><figcaption>La barba</figcaption></figure>
+        <figure class="ancha"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=70&auto=format&fit=crop" loading="lazy" alt="Cliente sentado en el sillón mientras lo atienden" style="object-position: top"><figcaption>Sin apuro</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- HORARIO -->
+    <section id="horario" class="horario">
+      <h2>Cuándo venir</h2>
+      <table>
+        <tr data-dias="1,2,3,4,5"><th scope="row">Lunes a viernes</th><td>10:00 a 20:00</td></tr>
+        <tr data-dias="6"><th scope="row">Sábado</th><td>10:00 a 18:00</td></tr>
+        <tr data-dias="0"><th scope="row">Domingo</th><td>Cerrado, a descansar</td></tr>
+      </table>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="preguntas">
+      <h2>Preguntas frecuentes</h2>
+      <details name="faq" open>
+        <summary>¿Tengo que pedir hora?</summary>
+        <p>Te lo recomendamos, así no esperas. Déjanos tus datos en el formulario y te confirmamos la hora.</p>
+      </details>
+      <details name="faq">
+        <summary>¿En qué horario atienden?</summary>
+        <p>De lunes a viernes de 10:00 a 20:00 y los sábados de 10:00 a 18:00. Los domingos está cerrado.</p>
+      </details>
+      <details name="faq">
+        <summary>¿Cuánto cuesta un corte?</summary>
+        <p>El corte de pelo cuesta $12.000 e incluye lavado. Con barba, $18.000. Puedes ver todos los valores en <a href="#precios">la pizarra</a>.</p>
+      </details>
+      <details name="faq">
+        <summary>¿Atienden a niños?</summary>
+        <p>Sí, hasta los 12 años el corte cuesta $9.000. Y les tenemos paciencia.</p>
+      </details>
+      <details name="faq">
+        <summary>¿Qué incluye el afeitado a navaja?</summary>
+        <p>El afeitado con navaja y toalla caliente, por $10.000.</p>
+      </details>
+    </section>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <section id="contacto" class="contacto">
+      <div>
+        <h2>Aparta tu silla</h2>
+        <p>Déjanos tus datos y te confirmamos la hora.</p>
+        <p><strong>Calle Ejemplo 123</strong><br>+56 9 0000 0000</p>
+      </div>
+      <form id="formulario">
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" autocomplete="name" placeholder="Ej: Juan Pérez" required pattern="(?=.*\p{L})[\p{L}\p{M}' .\-]+" aria-describedby="error-nombre">
+          <small class="error" id="error-nombre">Escribe tu nombre, solo con letras.</small>
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required pattern="(?=(?:\D*\d){8,15}\D*$)[0-9+ ]+" aria-describedby="error-telefono">
+          <small class="error" id="error-telefono">Escribe un teléfono válido, por ejemplo +56 9 1234 5678.</small>
+        </div>
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" placeholder="nombre@correo.cl" required pattern="[^@\s]+@[^@\s.]+(\.[^@\s.]+)*\.[^@\s.]{2,}" aria-describedby="error-correo">
+          <small class="error" id="error-correo">Escribe un correo válido, por ejemplo nombre@correo.cl.</small>
+        </div>
+        <div class="campo">
+          <label for="servicio">Servicio</label>
+          <select id="servicio" name="servicio">
+            <option>Corte de pelo</option><option>Barba</option><option>Corte + barba</option><option>Afeitado a navaja</option><option>Corte niño</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="mensaje">¿Algo que debamos saber? <span>(opcional)</span></label>
+          <textarea id="mensaje" name="mensaje" rows="3" placeholder="Ej: prefiero en la tarde"></textarea>
+        </div>
+        <button class="boton" type="submit">Pedir hora</button>
+        <p id="respuesta" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p class="grande">El Corte</p>
+    <p>© <span id="anio"></span> · Proyecto de prueba · Fotos de Unsplash</p>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

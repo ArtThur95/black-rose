@@ -1,0 +1,8 @@
+Proyecto de prueba: curso HTML
+Landing de una barbería ficticia.
+
+index.html       Contenido de la página
+css/estilos.css  Colores, tipografía y diseño
+js/script.js     Menú, formulario y horario
+
+Para verla: doble clic en index.html
