@@ -3,20 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>El Corte · Barbería de barrio</title>
-  <meta name="description" content="Barbería de barrio: cortes, barba y afeitado a navaja. Pide tu hora.">
+  <title>Black Rose Barbershop · Cortes, barba y afeitado a navaja</title>
+  <meta name="description" content="Black Rose Barbershop: cortes, barba y afeitado a navaja. Pide tu hora.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💈</text></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <!-- ENCABEZADO: logo y menú -->
   <header>
-    <a class="logo" href="#inicio"><span class="poste" aria-hidden="true"></span>El Corte</a>
+    <a class="logo" href="#inicio" aria-label="Black Rose Barbershop, inicio"><img src="img/emblema.png" width="480" height="545" alt=""><span><b>Black <em>Rose</em></b><small>Barbershop</small></span></a>
     <button id="menu-boton" aria-expanded="false" aria-controls="menu">Menú</button>
     <nav id="menu">
+      <a href="#nosotros">Nosotros</a>
       <a href="#precios">Precios</a>
+      <a href="#equipo">Equipo</a>
       <a href="#local">El local</a>
       <a href="#horario">Horario</a>
       <a href="#preguntas">Preguntas</a>
@@ -29,62 +31,175 @@
     <section id="inicio" class="portada">
       <div>
         <p id="estado" class="chapa">Barbería de barrio</p>
-        <h1>Sal <em>filete</em> de la silla</h1>
-        <p class="bajada">Tijera, navaja y toalla caliente. Te sientas, conversamos lo que quieres y recién ahí cortamos.</p>
+        <h1>Forjamos estilo. <em>Cortamos las reglas.</em></h1>
+        <p class="bajada">Una barbería donde el metal, la técnica y la personalidad se encuentran para definir tu mejor versión.</p>
         <a class="boton" href="#contacto">Reservar mi hora</a>
         <a class="enlace" href="#precios">Ver precios</a>
       </div>
-      <figure>
-        <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=70&auto=format&fit=crop" width="900" height="1347" alt="Barbero tatuado perfilando el pelo de un cliente con navaja">
-        <span class="sello" aria-hidden="true">Navaja<br>y toalla<br>caliente</span>
-      </figure>
+      <img src="img/portada.jpg" width="1672" height="941" alt="Barbera tatuada con los brazos cruzados en una barbería de luces rosa neón y ladrillo oscuro" fetchpriority="high">
+      <div class="medallon" aria-hidden="true">
+        <svg class="medallon-texto" viewBox="0 0 160 160" focusable="false">
+          <defs><path id="circulo-medallon" d="M80 80m-60 0a60 60 0 1 1 120 0a60 60 0 1 1 -120 0"/></defs>
+          <text><textPath href="#circulo-medallon" textLength="368" lengthAdjust="spacing">BLACK ROSE BARBERSHOP · CORTE · BARBA · NAVAJA · </textPath></text>
+        </svg>
+        <img src="img/emblema.png" width="480" height="545" alt="">
+      </div>
     </section>
 
     <!-- FRANJA QUE SE DESPLAZA -->
     <div class="franja" aria-hidden="true"><p><span>Corte clásico ✂ Degradado ✂ Barba ✂ Afeitado a navaja ✂ Niños ✂ Sin apuro ✂ Corte clásico ✂ Degradado ✂ Barba ✂ Afeitado a navaja ✂ Niños ✂ Sin apuro ✂ </span><span>Corte clásico ✂ Degradado ✂ Barba ✂ Afeitado a navaja ✂ Niños ✂ Sin apuro ✂ Corte clásico ✂ Degradado ✂ Barba ✂ Afeitado a navaja ✂ Niños ✂ Sin apuro ✂ </span></p></div>
 
-    <!-- PRECIOS -->
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="nosotros">
+      <h2>Redefinimos el cuidado masculino con precisión, oficio y carácter.</h2>
+      <ul class="cifras">
+        <li><strong>5</strong><span>servicios en la lista</span></li>
+        <li><strong>6</strong><span>días a la semana</span></li>
+        <li><strong>$8.000</strong><span>el servicio más económico</span></li>
+        <li><strong>12</strong><span>años: también atendemos niños</span></li>
+      </ul>
+      <div class="estandar">
+        <figure>
+          <img src="img/nosotros.jpg" width="1122" height="1402" loading="lazy" alt="Barbera tatuada cortando el pelo a un cliente en una barbería de luces rosa y ladrillo oscuro">
+        </figure>
+        <div>
+          <h3>Un nuevo estándar, hecho de precisión, cuidado y estilo.</h3>
+          <p>Cada corte empieza conversando contigo. Trabajamos con tijera, máquina y navaja según lo que pida tu pelo, y nadie te apura.</p>
+          <ul class="puntos">
+            <li>Tijera, máquina o navaja, según tu estilo</li>
+            <li>Toalla caliente en el afeitado a navaja</li>
+            <li>Paciencia con los más chicos</li>
+          </ul>
+          <a class="enlace" href="#precios">Ver precios</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS Y PRECIOS -->
     <section id="precios" class="precios">
-      <div class="pizarra">
+      <svg class="deco tijera" viewBox="0 0 120 220" fill="none" stroke="url(#metalDeco)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <defs><linearGradient id="metalDeco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7cdd3"/><stop offset=".5" stop-color="#da8c9c"/><stop offset="1" stop-color="#a65a6c"/></linearGradient></defs>
+        <circle cx="30" cy="172" r="22"/><circle cx="90" cy="172" r="22"/><path d="M42 154 84 12M78 154 36 12"/>
+      </svg>
+      <svg class="deco peine" viewBox="0 0 120 220" fill="none" stroke="url(#metalDeco)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="22" y="14" width="76" height="62" rx="10"/><path d="M32 76v120M46 76v120M60 76v120M74 76v120M88 76v120"/>
+      </svg>
+      <div class="lista">
+        <p class="sobre">Cuidado masculino</p>
         <h2>Nuestros servicios</h2>
         <p>Toca un servicio para reservarlo.</p>
         <ul>
-          <li><button data-servicio="Corte de pelo"><span><b>Corte de pelo</b><small>Tijera o máquina, con lavado</small></span><strong>$12.000</strong></button></li>
-          <li><button data-servicio="Barba"><span><b>Barba</b><small>Perfilado, recorte y aceite</small></span><strong>$8.000</strong></button></li>
-          <li><button data-servicio="Corte + barba"><span><b>Corte + barba</b><small>El combo de la casa</small></span><strong>$18.000</strong></button></li>
-          <li><button data-servicio="Afeitado a navaja"><span><b>Afeitado a navaja</b><small>Con toalla caliente</small></span><strong>$10.000</strong></button></li>
-          <li><button data-servicio="Corte niño"><span><b>Corte niño</b><small>Hasta 12 años, con paciencia</small></span><strong>$9.000</strong></button></li>
+          <li><button data-servicio="Corte de pelo"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 18 3M16 16 6 3"/></svg><b>Corte de pelo</b><small>Tijera o máquina, con lavado</small><em>Valor</em><strong>$12.000</strong></button></li>
+          <li class="destacado"><button data-servicio="Corte + barba"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><b>Corte + barba</b><small>El combo de la casa</small><em>Valor</em><strong>$18.000</strong></button></li>
+          <li><button data-servicio="Barba"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="6" rx="1.5"/><path d="M6 13v5M10 13v5M14 13v5M18 13v5"/></svg><b>Barba</b><small>Perfilado, recorte y aceite</small><em>Valor</em><strong>$8.000</strong></button></li>
+          <li><button data-servicio="Afeitado a navaja"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 15 5l4 4L7 21z"/><path d="m15 5 2-2 4 4-2 2"/></svg><b>Afeitado a navaja</b><small>Con toalla caliente</small><em>Valor</em><strong>$10.000</strong></button></li>
+          <li><button data-servicio="Corte niño"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 14.5c1 1.6 2.2 2.3 3.5 2.3s2.5-.7 3.5-2.3"/></svg><b>Corte niño</b><small>Hasta 12 años, con paciencia</small><em>Valor</em><strong>$9.000</strong></button></li>
+          <li class="reserva"><p>¿Ya sabes cuál?</p><a class="boton" href="#contacto">Pedir hora</a></li>
         </ul>
       </div>
-      <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=70&auto=format&fit=crop" width="900" height="600" loading="lazy" alt="Máquinas, tijeras y peine sobre una mesa de pizarra">
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="equipo" class="equipo">
+      <p class="sobre">El equipo</p>
+      <h2>Conoce a quienes están detrás de cada corte</h2>
+      <div class="barberos">
+        <article>
+          <figure><img src="img/equipo-1.jpg" width="800" height="1000" loading="lazy" alt="Valentina, barbera de pelo negro con los brazos cruzados" onerror="this.remove()"></figure>
+          <h3>Valentina Rojas</h3>
+          <p class="rol">Maestra barbera</p>
+          <p>Cortes a tijera y degradados limpios, con el detalle como firma.</p>
+        </article>
+        <article>
+          <figure><img src="img/equipo-2.jpg" width="800" height="1000" loading="lazy" alt="Antonia, barbera de pelo cobrizo con la máquina en la mano" onerror="this.remove()"></figure>
+          <h3>Antonia Reyes</h3>
+          <p class="rol">Cortes y clásicos</p>
+          <p>Tijera y máquina para cada tipo de pelo, con paciencia y buen ojo.</p>
+        </article>
+        <article>
+          <figure><img src="img/equipo-3.jpg" width="800" height="1000" loading="lazy" alt="Fernanda, barbera de pelo rubio con sus herramientas en el delantal" onerror="this.remove()"></figure>
+          <h3>Fernanda Lagos</h3>
+          <p class="rol">Degradados</p>
+          <p>Acabados marcados y duraderos, con máquina y navaja.</p>
+        </article>
+        <article>
+          <figure><img src="img/equipo-4.jpg" width="800" height="1000" loading="lazy" alt="Daniela, barbera de pelo rosa con las tijeras en las manos" onerror="this.remove()"></figure>
+          <h3>Daniela Vidal</h3>
+          <p class="rol">Barba y navaja</p>
+          <p>Perfilados al milímetro y afeitado clásico con toalla caliente.</p>
+        </article>
+      </div>
     </section>
 
     <!-- FOTOS DEL LOCAL -->
-    <section id="local">
-      <h2>El local</h2>
-      <p class="intro">Sillones de cuero, pared de ladrillo y buena conversa.</p>
-      <div class="galeria">
-        <figure class="ancha"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=70&auto=format&fit=crop" loading="lazy" alt="Sillón de barbero de cuero negro junto a una pared de ladrillo"><figcaption>Tu silla</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1657105052497-f996284ffff8?w=700&q=70&auto=format&fit=crop" loading="lazy" alt="Barbero cortando con tijeras de entresacar y peine"><figcaption>A pulso</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?w=700&q=70&auto=format&fit=crop" loading="lazy" alt="Barbero recortando una barba con tijeras"><figcaption>La barba</figcaption></figure>
-        <figure class="ancha"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=70&auto=format&fit=crop" loading="lazy" alt="Cliente sentado en el sillón mientras lo atienden" style="object-position: top"><figcaption>Sin apuro</figcaption></figure>
+    <section id="local" class="local">
+      <p class="sobre">El local</p>
+      <h2>Sillones de cuero, ladrillo y buena conversa</h2>
+      <div class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Fotos del local">
+        <div class="anillo">
+        <div class="inclinar">
+        <ul class="rotor" tabindex="0">
+          <li class="lamina" role="group" aria-roledescription="foto" aria-label="1 de 6"><figure><img src="img/carrusel-1.jpg" alt="Barbera secando y peinando el pelo de un cliente con secador y cepillo" style="object-position:50% 38%"><figcaption>El peinado</figcaption></figure></li>
+          <li class="lamina" role="group" aria-roledescription="foto" aria-label="2 de 6"><figure><img src="img/carrusel-2.jpg" alt="Barbera de pelo rosa poniendo una toalla caliente sobre el rostro de un cliente" style="object-position:50% 30%"><figcaption>Toalla caliente</figcaption></figure></li>
+          <li class="lamina" role="group" aria-roledescription="foto" aria-label="3 de 6"><figure><img src="img/carrusel-3.jpg" alt="Barbera mostrando el resultado del corte al cliente con un espejo de mano" style="object-position:50% 30%" loading="lazy"><figcaption>El espejo final</figcaption></figure></li>
+          <li class="lamina" role="group" aria-roledescription="foto" aria-label="4 de 6"><figure><img src="img/carrusel-4.jpg" alt="Barbera cortando el pelo a un cliente con tijera y peine" style="object-position:50% 28%" loading="lazy"><figcaption>A tijera</figcaption></figure></li>
+          <li class="lamina" role="group" aria-roledescription="foto" aria-label="5 de 6"><figure><img src="img/nosotros.jpg" alt="Barbera tatuada cortando el pelo a un cliente en la barbería" style="object-position:50% 30%" loading="lazy"><figcaption>El oficio</figcaption></figure></li>
+          <li class="lamina" role="group" aria-roledescription="foto" aria-label="6 de 6"><figure><img src="img/portada.jpg" alt="Barbera tatuada con los brazos cruzados en una barbería de luces rosa neón" style="object-position:72% 40%" loading="lazy"><figcaption>Nuestra casa</figcaption></figure></li>
+        </ul>
+        <span class="logo-centro" aria-hidden="true"><img src="img/emblema.png" width="480" height="545" alt=""></span>
+        </div>
+        </div>
+        <div class="mando">
+          <button type="button" class="flecha" data-dir="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="puntos-car" aria-hidden="true"></div>
+          <button type="button" class="flecha" data-dir="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPINIONES -->
+    <section id="opiniones" class="opiniones">
+      <p class="sobre">Opiniones</p>
+      <h2>La confianza empieza en el sillón</h2>
+      <div class="notas">
+        <div><strong>4,9</strong><span aria-hidden="true">★★★★★</span><small>Calificación promedio</small></div>
+        <div><strong>5,0</strong><span aria-hidden="true">★★★★★</span><small>Atención y trato</small></div>
+      </div>
+      <div class="citas">
+        <figure>
+          <blockquote>Entré por un corte y salí con otro aire. Aquí te escuchan antes de tocar la tijera.</blockquote>
+          <figcaption><span aria-hidden="true">M</span><b>Matías R.</b><small>Corte + barba</small></figcaption>
+        </figure>
+        <figure>
+          <blockquote>El afeitado a navaja con toalla caliente es un lujo. Salí como nuevo y sin apuro.</blockquote>
+          <figcaption><span aria-hidden="true">C</span><b>Camilo T.</b><small>Afeitado a navaja</small></figcaption>
+        </figure>
+        <figure>
+          <blockquote>Llevé a mi hijo y tuvieron toda la paciencia del mundo. Volvemos cada mes.</blockquote>
+          <figcaption><span aria-hidden="true">P</span><b>Paula S.</b><small>Corte niño</small></figcaption>
+        </figure>
       </div>
     </section>
 
     <!-- HORARIO -->
     <section id="horario" class="horario">
+      <p class="sobre">Horario</p>
       <h2>Cuándo venir</h2>
-      <table>
-        <tr data-dias="1,2,3,4,5"><th scope="row">Lunes a viernes</th><td>10:00 a 20:00</td></tr>
-        <tr data-dias="6"><th scope="row">Sábado</th><td>10:00 a 18:00</td></tr>
-        <tr data-dias="0"><th scope="row">Domingo</th><td>Cerrado, a descansar</td></tr>
-      </table>
+      <p class="sub">Atendemos con hora. Reserva tu silla y te confirmamos.</p>
+      <div class="dias">
+        <article class="dia" data-dias="1,2,3,4,5"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Lunes a viernes</b><em>Horario</em><strong>10:00 a 20:00</strong></article>
+        <article class="dia" data-dias="6"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg><b>Sábado</b><em>Horario</em><strong>10:00 a 18:00</strong></article>
+        <article class="dia" data-dias="0"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><b>Domingo</b><em>Descanso</em><strong>Cerrado</strong></article>
+      </div>
+      <a class="boton" href="#contacto">Pedir hora</a>
     </section>
 
     <!-- PREGUNTAS FRECUENTES -->
     <section id="preguntas" class="preguntas">
+      <p class="sobre">Dudas</p>
       <h2>Preguntas frecuentes</h2>
-      <details name="faq" open>
+      <div class="faq-lista">
+      <details name="faq">
         <summary>¿Tengo que pedir hora?</summary>
         <p>Te lo recomendamos, así no esperas. Déjanos tus datos en el formulario y te confirmamos la hora.</p>
       </details>
@@ -94,7 +209,7 @@
       </details>
       <details name="faq">
         <summary>¿Cuánto cuesta un corte?</summary>
-        <p>El corte de pelo cuesta $12.000 e incluye lavado. Con barba, $18.000. Puedes ver todos los valores en <a href="#precios">la pizarra</a>.</p>
+        <p>El corte de pelo cuesta $12.000 e incluye lavado. Con barba, $18.000. Puedes ver todos los valores en <a href="#precios">la lista de precios</a>.</p>
       </details>
       <details name="faq">
         <summary>¿Atienden a niños?</summary>
@@ -104,6 +219,17 @@
         <summary>¿Qué incluye el afeitado a navaja?</summary>
         <p>El afeitado con navaja y toalla caliente, por $10.000.</p>
       </details>
+      </div>
+    </section>
+
+    <!-- LLAMADA FINAL -->
+    <section class="llamada">
+      <img src="img/llamada.jpg" alt="Sillón de cuero negro y mesón con máquina, tijeras y brocha de afeitar en la barbería, con luces rosa neón" loading="lazy">
+      <div>
+        <p class="sobre">Black Rose Barbershop</p>
+        <h2>Tu próximo look empieza aquí</h2>
+        <a class="boton" href="#contacto">Reservar mi hora</a>
+      </div>
     </section>
 
     <!-- FORMULARIO DE CONTACTO -->
@@ -121,8 +247,11 @@
         </div>
         <div class="campo">
           <label for="telefono">Teléfono</label>
-          <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required pattern="(?=(?:\D*\d){8,15}\D*$)[0-9+ ]+" aria-describedby="error-telefono">
-          <small class="error" id="error-telefono">Escribe un teléfono válido, por ejemplo +56 9 1234 5678.</small>
+          <div class="tel">
+            <span aria-hidden="true">+56</span>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel-national" placeholder="912345678" inputmode="numeric" required pattern="\d{9}" aria-describedby="error-telefono">
+          </div>
+          <small class="error" id="error-telefono">Escribe un teléfono válido, de 9 números, por ejemplo 912345678.</small>
         </div>
         <div class="campo">
           <label for="correo">Correo electrónico</label>
@@ -147,8 +276,34 @@
 
   <!-- PIE DE PÁGINA -->
   <footer>
-    <p class="grande">El Corte</p>
-    <p>© <span id="anio"></span> · Proyecto de prueba · Fotos de Unsplash</p>
+    <div class="columnas">
+      <div class="marca">
+        <img class="sello" src="img/logo.png" width="900" height="951" alt="Black Rose Barbershop">
+        <p>Cortes, barba y afeitado a navaja, con oficio y sin apuro.</p>
+      </div>
+      <nav aria-label="Pie de página">
+        <h3>Navega</h3>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#precios">Servicios</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#local">El local</a>
+        <a href="#horario">Horario</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <div>
+        <h3>Horario</h3>
+        <p>Lunes a viernes<br><b>10:00 a 20:00</b></p>
+        <p>Sábado<br><b>10:00 a 18:00</b></p>
+        <p>Domingo<br><b>Cerrado</b></p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <p>Calle Ejemplo 123</p>
+        <p>+56 9 0000 0000</p>
+        <p class="redes"><a href="#">Instagram</a> <a href="#">TikTok</a> <a href="#">Facebook</a></p>
+      </div>
+    </div>
+    <p class="legal">© <span id="anio"></span> Black Rose Barbershop · Proyecto de exhibición · Fotos de Unsplash</p>
   </footer>
   <script src="js/script.js"></script>
 </body>
