@@ -677,6 +677,89 @@ ul {
   color: #fff;
 }
 
+/* ===== EQUIPO ===== */
+.equipo {
+  text-align: center;
+}
+
+.equipo > h2 {
+  max-width: 24ch;
+  margin: 0 auto 56px;
+  text-wrap: balance;
+}
+
+.barberos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.barberos article {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  padding-bottom: 6px;
+}
+
+.barberos figure {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 22px;
+  overflow: hidden;
+  border: 1px solid var(--negro-600);
+  border-radius: var(--r-foto);
+  background:
+    url("../img/emblema.png") center 42% / 42% no-repeat,
+    radial-gradient(ellipse at 50% 30%, rgba(94, 43, 58, .8), var(--negro-800) 70%);
+  transition: border-color .2s, box-shadow .2s;
+}
+
+/* el emblema queda de fondo hasta que se pone la foto de cada persona */
+.barberos figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(11, 11, 12, .55), rgba(11, 11, 12, 0) 40%);
+  pointer-events: none;
+}
+
+.barberos article:hover figure {
+  border-color: var(--rosa-600);
+  box-shadow: 0 0 40px rgba(136, 72, 88, .35);
+}
+
+.barberos img {
+  position: absolute;
+  inset: 0;
+  filter: saturate(.9) contrast(1.05);
+}
+
+.barberos h3 {
+  margin: 0;
+  font: 700 1.6rem/1.1 var(--serif);
+  color: #fff;
+}
+
+.barberos .rol {
+  margin: 8px 0 12px;
+  color: var(--rosa-400);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+.barberos article p:last-child {
+  max-width: 26ch;
+  margin: 0;
+  color: var(--plata-400);
+  font-size: .85rem;
+  line-height: 1.55;
+}
+
 /* ===== FOTOS DEL LOCAL ===== */
 #local {
   background: var(--azul);
@@ -1026,6 +1109,15 @@ footer {
   .estandar {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+
+  .barberos {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 14px;
+  }
+
+  .barberos h3 {
+    font-size: 1.3rem;
   }
 
   .medallon {
