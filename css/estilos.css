@@ -1408,6 +1408,41 @@ form .boton {
   font-size: .78rem;
 }
 
+/* ===== LLAMADA FINAL ===== */
+.llamada {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 460px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.llamada > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  object-position: 50% 50%;
+}
+
+.llamada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, var(--negro-900), rgba(11, 11, 12, 0) 35%, rgba(11, 11, 12, 0) 65%, var(--negro-900)),
+    rgba(11, 11, 12, .3);
+}
+
+.llamada h2 {
+  max-width: 14ch;
+  margin: 0 auto 32px;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  text-wrap: balance;
+}
+
 /* ===== PIE DE PÁGINA ===== */
 footer {
   background: var(--tinta);
@@ -1520,12 +1555,20 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .llamada > img {
+    object-position: 8% 50%;
+  }
+
   .medallon {
     left: auto;
     right: -110px;
     top: -2%;
     width: 270px;
     transform: none;
+  }
+
+  .llamada {
+    min-height: 380px;
   }
 
   .estandar figure {
