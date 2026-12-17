@@ -1203,6 +1203,130 @@ form .boton {
   margin-top: -20px;
 }
 
+/* ===== OPINIONES ===== */
+.opiniones {
+  text-align: center;
+  background: var(--negro-950);
+  border-block: 1px solid var(--negro-600);
+}
+
+.notas {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 40px 0 56px;
+}
+
+.notas div {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 220px;
+  padding: 26px 30px;
+  background: var(--negro-800);
+  border: 1.5px solid var(--negro-600);
+  border-radius: var(--r-tarjeta);
+}
+
+.notas strong {
+  font: 700 3.2rem/1 var(--serif);
+  font-variant-numeric: lining-nums;
+  background: var(--metal-plano);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: .05em;
+}
+
+.notas span {
+  color: var(--rosa-400);
+  letter-spacing: .25em;
+}
+
+.notas small {
+  color: var(--plata-400);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.citas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.citas figure {
+  display: grid;
+  align-content: space-between;
+  gap: 28px;
+  padding: 34px 30px;
+  background: var(--negro-800);
+  border: 1.5px solid var(--negro-600);
+  border-radius: var(--r-tarjeta);
+}
+
+.citas figure:nth-child(2) {
+  background: var(--carta-vino);
+  border-color: var(--rosa-700);
+}
+
+.citas blockquote {
+  margin: 0;
+  font: 600 1.4rem/1.3 var(--serif);
+  color: #fff;
+}
+
+.citas blockquote::before {
+  content: "“";
+  display: block;
+  font: 700 3.4rem/.6 var(--serif);
+  color: var(--rosa-400);
+  margin-bottom: 14px;
+}
+
+.citas figcaption {
+  position: static;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 14px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.citas figcaption span {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--metal);
+  color: #1a0d10;
+  font: 700 1.2rem var(--serif);
+}
+
+.citas figcaption b {
+  color: #fff;
+  font-size: .95rem;
+}
+
+.citas figcaption small {
+  color: var(--plata-400);
+  font-size: .78rem;
+}
+
 /* ===== PIE DE PÁGINA ===== */
 footer {
   background: var(--tinta);
@@ -1296,6 +1420,15 @@ footer {
 
   .barberos h3 {
     font-size: 1.3rem;
+  }
+
+  .notas {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .citas {
+    grid-template-columns: 1fr;
   }
 
   .medallon {
