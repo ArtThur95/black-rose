@@ -4,3 +4,4 @@
 .env*
 .vercel
 node_modules/
+originales/
