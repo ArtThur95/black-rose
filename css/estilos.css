@@ -199,6 +199,7 @@ nav a:not(.boton):hover {
 
 h1 {
   font-size: clamp(2.5rem, 5.2vw, 4.8rem);
+  text-wrap: balance;
   letter-spacing: -.02em;
 }
 
