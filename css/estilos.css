@@ -1162,8 +1162,20 @@ details a {
 .contacto {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  background: var(--rojo);
+  gap: 56px;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 15% 30%, rgba(94, 43, 58, .75), rgba(11, 11, 12, 0) 60%),
+    var(--negro-950);
+  border-top: 1px solid var(--negro-600);
+  color: var(--plata-200);
+}
+
+.contacto p {
+  color: var(--plata-300);
+}
+
+.contacto strong {
   color: #fff;
 }
 
@@ -1171,21 +1183,24 @@ form {
   display: grid;
   gap: 20px;
   align-content: start;
-  background: var(--papel);
-  color: var(--tinta);
-  padding: 34px;
-  border: 3px solid var(--tinta);
-  border-radius: 12px;
-  box-shadow: 12px 12px 0 var(--tinta);
+  background: var(--negro-800);
+  color: var(--plata-100);
+  padding: 38px;
+  border: 1.5px solid var(--negro-600);
+  border-radius: var(--r-foto);
+  box-shadow: 0 0 60px rgba(94, 43, 58, .35);
 }
 
 .campo {
   display: grid;
-  gap: 7px;
+  gap: 8px;
 }
 
 label {
+  font-size: .8rem;
   font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--plata-200);
 }
 
 label span {
@@ -1196,31 +1211,31 @@ label span {
 input, select, textarea {
   width: 100%;
   font: inherit;
-  padding: 12px 14px;
-  border: 2px solid var(--tinta);
-  border-radius: 6px;
-  background-color: #fffaf0;
-  color: var(--tinta);
+  padding: 14px 18px;
+  border: 1.5px solid var(--negro-500);
+  border-radius: var(--r-campo);
+  background-color: var(--negro-900);
+  color: #fff;
   transition: box-shadow .15s, border-color .15s;
 }
 
 input::placeholder, textarea::placeholder {
-  color: #766c5d;
+  color: var(--negro-300);
 }
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: var(--azul);
-  box-shadow: 4px 4px 0 var(--azul);
+  border-color: var(--rosa-400);
+  box-shadow: 0 0 0 3px rgba(218, 140, 156, .22);
 }
 
 /* Flecha propia para el select */
 select {
   appearance: none;
-  padding-right: 42px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231d1a17' stroke-width='2.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");
+  padding-right: 46px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23da8c9c' stroke-width='2.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 15px center;
+  background-position: right 18px center;
   cursor: pointer;
 }
 
@@ -1232,14 +1247,14 @@ textarea {
 /* El error aparece recién cuando la persona ya intentó llenar el campo */
 .error {
   display: none;
-  color: var(--rojo);
+  color: var(--rosa-200);
   font-weight: 600;
-  font-size: .9rem;
+  font-size: .85rem;
   line-height: 1.35;
 }
 
 input:user-invalid {
-  border-color: var(--rojo);
+  border-color: var(--rosa-500);
 }
 
 .tel {
@@ -1250,10 +1265,12 @@ input:user-invalid {
 .tel span {
   display: grid;
   place-items: center;
-  padding: 0 12px;
-  border: 2px solid var(--tinta);
-  border-radius: 6px;
+  padding: 0 16px;
+  border: 1.5px solid var(--negro-500);
+  border-radius: var(--r-campo);
+  background: var(--negro-900);
   font-weight: 600;
+  color: var(--rosa-400);
 }
 
 input:user-invalid + .error,
@@ -1263,16 +1280,16 @@ input:user-invalid + .error,
 
 form .boton {
   margin-top: 6px;
-  padding-block: 14px;
+  padding-block: 17px;
 }
 
 #respuesta {
   margin: 0;
-  padding: 12px 14px;
-  border: 2px solid #1f6b3a;
-  border-radius: 6px;
-  background: #e3eddc;
-  color: #1b5530;
+  padding: 14px 16px;
+  border: 1.5px solid #2f7d4a;
+  border-radius: var(--r-campo);
+  background: rgba(47, 125, 74, .18);
+  color: #a7e8bd;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -1593,8 +1610,7 @@ footer {
   }
 
   form {
-    padding: 24px 20px;
-    box-shadow: 7px 7px 0 var(--tinta);
+    padding: 26px 20px;
   }
 
 
