@@ -1462,15 +1462,78 @@ form .boton {
 
 /* ===== PIE DE PÁGINA ===== */
 footer {
-  background: var(--tinta);
-  color: var(--papel);
-  text-align: center;
-  padding: 40px 6vw;
+  background: var(--negro-950);
+  border-top: 1px solid var(--negro-600);
+  color: var(--plata-400);
+  font-size: .85rem;
+  padding: 72px 6vw 32px;
 }
 
-.grande {
-  font: clamp(3rem, 14vw, 10rem)/1 var(--titulo);
-  margin: 0;
+.columnas {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+footer .sello {
+  width: 190px;
+  height: auto;
+  margin: 0 0 18px;
+  background: none;
+}
+
+footer h3 {
+  margin: 0 0 18px;
+  color: var(--rosa-400);
+  font: 600 .72rem var(--sans);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+}
+
+footer p {
+  margin: 0 0 12px;
+}
+
+footer b {
+  color: #fff;
+  font-weight: 600;
+}
+
+footer nav {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 10px;
+}
+
+footer nav a, .redes a {
+  color: var(--plata-300);
+  font-size: .85rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+}
+
+footer nav a:hover, .redes a:hover {
+  color: var(--rosa-400);
+}
+
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.legal {
+  max-width: 1200px;
+  margin: 56px auto 0 !important;
+  padding-top: 24px;
+  border-top: 1px solid var(--negro-600);
+  text-align: center;
+  font-size: .75rem;
 }
 
 /* ===== CELULAR ===== */
@@ -1586,6 +1649,14 @@ footer {
 
   .llamada {
     min-height: 380px;
+  }
+
+  .columnas {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .marca {
+    grid-column: 1 / -1;
   }
 
   .estandar figure {
