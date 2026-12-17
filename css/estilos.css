@@ -243,9 +243,9 @@ nav a.boton {
 .medallon {
   position: absolute;
   z-index: 2;
-  left: 73%;
-  top: 68%;
-  width: clamp(420px, 42vw, 600px);
+  left: 49.6%;
+  top: 72%;
+  width: clamp(210px, 21vw, 300px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   display: grid;
@@ -1641,9 +1641,9 @@ footer nav a:hover, .redes a:hover {
 
   .medallon {
     left: auto;
-    right: -110px;
-    top: -2%;
-    width: 270px;
+    right: -40px;
+    top: 0;
+    width: 135px;
     transform: none;
   }
 
