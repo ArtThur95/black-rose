@@ -1,21 +1,37 @@
-/* ===== COLORES Y AJUSTES GENERALES ===== */
+/* ===== SISTEMA DE DISEÑO BLACK ROSE =====
+   Valores tomados de sistema-de-diseno/design-system-blackrose.py.
+   Negro 70 %, plata 20 %, rosa metálico 10 %. Títulos en Cormorant Garamond, texto en Montserrat. */
 :root {
-  /* Base oscura + rosa metálico. Los nombres viejos se mantienen y apuntan a la paleta nueva
-     mientras se rehace cada sección. */
-  --fondo: #0b0b0c;
-  --superficie: #151517;
-  --superficie-2: #1d1d20;
-  --texto: #ffffff;
-  --texto-suave: #b8b8be;
-  --rosa-luz: #f5cdd2;
-  --rosa: #e09aa8;
-  --rosa-sombra: #b76e79;
-  --metal: linear-gradient(135deg, var(--rosa-luz), var(--rosa) 50%, var(--rosa-sombra));
-  --papel: var(--fondo);
-  --tinta: var(--texto);
-  --rojo: var(--rosa);
-  --azul: var(--rosa-luz);
-  --titulo: "Poppins", system-ui, sans-serif;
+  --negro-950: #050506;
+  --negro-900: #0b0b0c;
+  --negro-800: #121214;
+  --negro-700: #1a1a1d;
+  --negro-600: #232327;
+  --negro-500: #34343a;
+  --negro-300: #8a8a92;
+  --plata-50: #f4f4f4;
+  --plata-100: #e6e6e6;
+  --plata-200: #d8d8d8;
+  --plata-300: #bdbdbd;
+  --plata-400: #a0a0a0;
+  --rosa-100: #f7cdd3;
+  --rosa-200: #f0b0bc;
+  --rosa-400: #da8c9c;
+  --rosa-500: #c97587;
+  --rosa-600: #a65a6c;
+  --rosa-700: #884858;
+  --vino: #5e2b3a;
+  --vino-fondo: #36161f;
+  --hueso: #f5f2f0;
+  --metal: linear-gradient(135deg, var(--rosa-100), var(--rosa-400) 45%, var(--rosa-600));
+  --metal-plano: linear-gradient(90deg, var(--rosa-100), var(--rosa-400) 55%, var(--rosa-500));
+  --carta-vino: linear-gradient(135deg, var(--vino), var(--negro-900));
+  --brillo: 0 6px 22px rgba(218, 140, 156, .35);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Montserrat", system-ui, sans-serif;
+  --r-campo: 14px;
+  --r-tarjeta: 20px;
+  --r-foto: 32px;
 }
 
 * {
@@ -29,10 +45,10 @@ html {
 
 body {
   margin: 0;
-  font-family: "Poppins", system-ui, sans-serif;
-  line-height: 1.6;
-  background: var(--papel);
-  color: var(--tinta);
+  font-family: var(--sans);
+  line-height: 1.65;
+  background: var(--negro-900);
+  color: var(--plata-200);
   overflow-x: clip;
 }
 
@@ -41,18 +57,20 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: var(--superficie);
+  background: var(--negro-800);
 }
 
 h1, h2 {
-  font-family: var(--titulo);
+  font-family: var(--serif);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.05;
+  color: #fff;
   margin: 0 0 18px;
 }
 
 h2 {
-  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-size: clamp(2.3rem, 5vw, 3.6rem);
+  letter-spacing: -.01em;
 }
 
 figure {
@@ -60,12 +78,12 @@ figure {
 }
 
 section {
-  padding: 80px 6vw;
+  padding: 96px 6vw;
   scroll-margin-top: 70px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--azul);
+  outline: 3px solid var(--rosa-400);
   outline-offset: 3px;
 }
 
@@ -79,52 +97,71 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  padding: 12px 6vw;
-  background: rgba(11, 11, 12, .72);
+  padding: 10px 6vw;
+  background: rgba(11, 11, 12, .78);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(245, 205, 210, .16);
+  border-bottom: 1px solid var(--negro-600);
 }
 
 .logo {
   display: flex;
   align-items: center;
   gap: 12px;
-  font: 1.6rem var(--titulo);
-  color: var(--tinta);
+  color: #fff;
   text-decoration: none;
 }
 
-.poste {
-  width: 16px;
-  height: 42px;
-  border: 1px solid var(--rosa-luz);
-  border-radius: 8px;
-  background: repeating-linear-gradient(45deg, var(--rosa-sombra) 0 6px, var(--rosa-luz) 6px 12px, var(--rosa) 12px 18px, #fff 18px 24px);
-  background-size: 100% 68px;
-  animation: girar 1.4s linear infinite;
+.logo img {
+  width: 44px;
+  height: 50px;
+  object-fit: contain;
+  background: none;
 }
 
-@keyframes girar {
-  to {
-    background-position: 0 68px;
-  }
+.logo span {
+  display: grid;
+  line-height: 1;
+}
+
+.logo b {
+  font: 700 1.6rem/1 var(--serif);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.logo em {
+  font-style: normal;
+  color: var(--rosa-400);
+}
+
+.logo small {
+  margin-top: 5px;
+  font-size: .56rem;
+  font-weight: 500;
+  letter-spacing: .5em;
+  text-transform: uppercase;
+  color: var(--plata-400);
 }
 
 nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 30px;
 }
 
 nav a {
-  color: var(--tinta);
+  color: var(--plata-100);
+  font-size: .78rem;
   font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
   text-decoration: none;
+  transition: color .15s;
 }
 
 nav a:not(.boton):hover {
-  color: var(--rojo);
+  color: var(--rosa-400);
 }
 
 #menu-boton {
@@ -135,30 +172,50 @@ nav a:not(.boton):hover {
 .boton, nav a.boton {
   display: inline-block;
   font: inherit;
+  font-size: .8rem;
   font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
   background: var(--metal);
   color: #1a0d10;
   border: 0;
   border-radius: 999px;
-  padding: 13px 30px;
-  box-shadow: 0 6px 22px rgba(224, 154, 168, .28), inset 0 1px 0 rgba(255, 255, 255, .45);
+  padding: 15px 32px;
+  box-shadow: var(--brillo), inset 0 1px 0 rgba(255, 255, 255, .5);
   text-decoration: none;
   cursor: pointer;
   transition: transform .15s, box-shadow .15s, filter .15s;
 }
 
+nav a.boton {
+  padding: 12px 26px;
+  color: #1a0d10;
+}
+
 .boton:hover {
   transform: translateY(-2px);
-  filter: brightness(1.07);
-  box-shadow: 0 10px 28px rgba(224, 154, 168, .4), inset 0 1px 0 rgba(255, 255, 255, .45);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 30px rgba(218, 140, 156, .5), inset 0 1px 0 rgba(255, 255, 255, .5);
 }
 
 .enlace {
-  margin-left: 24px;
-  color: var(--rosa-luz);
-  font-weight: 600;
-  text-underline-offset: 6px;
-  text-decoration-color: var(--rosa-sombra);
+  display: inline-block;
+  margin-left: 12px;
+  padding: 14px 30px;
+  border: 1.5px solid var(--rosa-600);
+  border-radius: 999px;
+  color: var(--rosa-100);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background .15s, border-color .15s;
+}
+
+.enlace:hover {
+  background: rgba(218, 140, 156, .12);
+  border-color: var(--rosa-400);
 }
 
 /* ===== PORTADA ===== */
@@ -245,18 +302,20 @@ h1 em {
 /* ===== FRANJA ===== */
 .franja {
   overflow: hidden;
-  background: var(--superficie);
-  color: var(--rosa);
-  border-block: 1px solid rgba(245, 205, 210, .14);
+  background: var(--negro-950);
+  color: var(--rosa-400);
+  border-block: 1px solid var(--negro-600);
 }
 
 .franja p {
   margin: 0;
-  padding: 14px 0;
+  padding: 18px 0;
   white-space: nowrap;
   width: max-content;
-  font: 1.5rem var(--titulo);
-  animation: correr 30s linear infinite;
+  font: 600 1.05rem var(--sans);
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  animation: correr 40s linear infinite;
 }
 
 .franja span {
@@ -619,15 +678,19 @@ footer {
 
 /* ===== CELULAR ===== */
 @media (max-width: 800px) {
+
   #menu-boton {
     display: block;
     font: inherit;
+    font-size: .75rem;
     font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
     background: none;
-    color: var(--rosa-luz);
-    border: 1px solid rgba(224, 154, 168, .5);
+    color: var(--rosa-100);
+    border: 1px solid var(--rosa-700);
     border-radius: 999px;
-    padding: 6px 16px;
+    padding: 8px 18px;
   }
 
   nav {
@@ -637,16 +700,12 @@ footer {
 
   nav.abierto {
     display: grid;
-    gap: 14px;
-    padding: 10px 0;
+    gap: 16px;
+    padding: 14px 0 10px;
   }
 
   section {
-    padding: 56px 6vw;
-  }
-
-  .portada, .precios, .contacto {
-    grid-template-columns: 1fr;
+    padding: 64px 6vw;
   }
 
   .portada {
@@ -664,8 +723,8 @@ footer {
       linear-gradient(0deg, var(--fondo) 0%, rgba(11, 11, 12, .82) 42%, rgba(11, 11, 12, 0) 78%);
   }
 
-  .pizarra {
-    padding: 24px 18px;
+  .enlace {
+    margin: 12px 0 0;
   }
 
   form {
@@ -673,13 +732,9 @@ footer {
     box-shadow: 7px 7px 0 var(--tinta);
   }
 
-  .galeria {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 250px;
-  }
 
-  .galeria .ancha {
-    grid-column: auto;
+  th, td {
+    padding: 16px 18px;
   }
 }
 
