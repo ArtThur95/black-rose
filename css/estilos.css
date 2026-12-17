@@ -1087,27 +1087,37 @@ figcaption {
 
 /* ===== PREGUNTAS FRECUENTES ===== */
 .preguntas {
-  display: grid;
-  gap: 16px;
-  padding-top: 20px;
-  padding-inline: max(6vw, calc((100% - 760px) / 2));
+  text-align: center;
+  padding-block: 90px 110px;
 }
 
 .preguntas h2 {
-  text-align: center;
-  margin-bottom: 16px;
+  margin-bottom: 52px;
+}
+
+.preguntas details {
+  text-align: left;
+}
+
+.faq-lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
 details {
-  background: #fffaf0;
-  border: 2px solid var(--tinta);
-  border-radius: 10px;
-  box-shadow: 5px 5px 0 var(--tinta);
-  transition: box-shadow .15s;
+  background: var(--negro-800);
+  border: 1.5px solid var(--negro-600);
+  border-radius: var(--r-tarjeta);
+  transition: border-color .15s, background .15s;
 }
 
 details[open] {
-  box-shadow: 5px 5px 0 var(--rojo);
+  border-color: var(--rosa-700);
+  background: linear-gradient(135deg, rgba(94, 43, 58, .4), var(--negro-800));
 }
 
 summary {
@@ -1115,11 +1125,12 @@ summary {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 16px 20px;
-  font-weight: 600;
+  padding: 20px 26px;
+  font: 700 1.35rem/1.2 var(--serif);
+  color: #fff;
   list-style: none;
   cursor: pointer;
-  border-radius: 8px;
+  border-radius: var(--r-tarjeta);
 }
 
 summary::-webkit-details-marker {
@@ -1128,8 +1139,8 @@ summary::-webkit-details-marker {
 
 summary::after {
   content: "+";
-  font: 1.5rem/1 var(--titulo);
-  color: var(--rojo);
+  font: 400 1.8rem/1 var(--sans);
+  color: var(--rosa-400);
 }
 
 details[open] summary::after {
@@ -1138,11 +1149,12 @@ details[open] summary::after {
 
 details p {
   margin: 0;
-  padding: 0 20px 18px;
+  padding: 0 26px 24px;
+  color: var(--plata-300);
 }
 
 details a {
-  color: var(--rojo);
+  color: var(--rosa-400);
   font-weight: 600;
 }
 
@@ -1414,6 +1426,10 @@ footer {
   .dias {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  .faq-lista {
+    grid-template-columns: 1fr;
   }
 
   #menu-boton {
