@@ -494,30 +494,60 @@ h1 em {
   margin-left: 0;
 }
 
-/* ===== PRECIOS ===== */
+/* ===== SERVICIOS Y PRECIOS ===== */
 .precios {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: stretch;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: 110px;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgba(136, 72, 88, .45), rgba(11, 11, 12, 0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='64'%3E%3Cpath d='M0 .5H96M0 32.5H96M.5 0V32M48.5 32V64' stroke='%23ffffff' stroke-opacity='.045' fill='none'/%3E%3C/svg%3E"),
+    var(--negro-900);
 }
 
-.precios > img {
-  min-height: 320px;
-  border: 3px solid var(--tinta);
-  border-radius: 12px;
-}
-
-.pizarra {
-  background: #23291f;
-  color: #f4f1e6;
-  padding: 40px;
-  border: 12px solid #8a5a33;
-  border-radius: 12px;
-}
-
-.pizarra h2, .pizarra > p {
+.lista {
+  max-width: 1040px;
+  margin: 0 auto;
   text-align: center;
+}
+
+.sobre {
+  margin: 0 0 14px;
+  color: var(--rosa-400);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .4em;
+  text-transform: uppercase;
+}
+
+.lista h2 {
+  margin-bottom: 10px;
+}
+
+.lista > p:not(.sobre) {
+  margin: 0 0 64px;
+  color: var(--plata-400);
+}
+
+.deco {
+  position: absolute;
+  z-index: -1;
+  width: 110px;
+  opacity: .55;
+  filter: drop-shadow(0 0 18px rgba(218, 140, 156, .35));
+}
+
+.tijera {
+  left: 3vw;
+  top: 52%;
+  transform: rotate(-18deg);
+}
+
+.peine {
+  right: 3vw;
+  top: 14%;
+  transform: rotate(16deg);
 }
 
 ul {
@@ -526,42 +556,125 @@ ul {
   padding: 0;
 }
 
-.pizarra button {
+.lista ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px 28px;
+  align-items: start;
+}
+
+.lista button {
   width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 6px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 8px 18px 26px;
   background: none;
   border: 0;
-  border-bottom: 2px dotted #7c846f;
+  border-radius: var(--r-tarjeta);
   color: inherit;
   font: inherit;
-  text-align: left;
   cursor: pointer;
+  transition: transform .2s;
 }
 
-.pizarra button:hover {
-  background: rgb(255 255 255 / .08);
+.lista button:hover {
+  transform: translateY(-6px);
 }
 
-.pizarra b {
-  display: block;
-  font-size: 1.15rem;
+.icono {
+  width: 62px;
+  height: 62px;
+  margin-bottom: 8px;
+  padding: 15px;
+  border: 1.5px solid var(--rosa-600);
+  border-radius: 50%;
+  color: var(--rosa-400);
+  transition: background .2s, color .2s;
 }
 
-.pizarra small {
-  opacity: .75;
+.lista button:hover .icono {
+  background: var(--metal);
+  border-color: transparent;
+  color: #1a0d10;
 }
 
-.pizarra strong {
-  font: 1.4rem var(--titulo);
-  color: #ffd56b;
+.lista b {
+  font: 700 1.55rem/1.1 var(--serif);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: .04em;
 }
 
-.pizarra :focus-visible {
-  outline-color: #ffd56b;
+.lista small {
+  max-width: 24ch;
+  font-size: .82rem;
+  line-height: 1.5;
+  color: var(--plata-400);
+}
+
+.lista em {
+  margin-top: 10px;
+  font-style: normal;
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--plata-400);
+}
+
+.lista strong {
+  font: 700 1.8rem/1 var(--serif);
+  font-variant-numeric: lining-nums;
+  color: var(--rosa-400);
+}
+
+.lista .destacado {
+  margin-top: -26px;
+}
+
+.lista .destacado button {
+  padding: 34px 22px 36px;
+  background: var(--metal);
+  border-radius: 26px 26px 26px 6px;
+  box-shadow: 0 18px 60px rgba(218, 140, 156, .35), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+.lista .destacado .icono {
+  border-color: rgba(26, 13, 16, .55);
+  color: #1a0d10;
+}
+
+.lista .destacado b,
+.lista .destacado strong {
+  color: #1a0d10;
+}
+
+.lista .destacado small,
+.lista .destacado em {
+  color: rgba(26, 13, 16, .75);
+}
+
+.lista .destacado button:hover .icono {
+  background: #1a0d10;
+  color: var(--rosa-100);
+}
+
+.reserva {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  min-height: 100%;
+  border: 1.5px dashed var(--rosa-700);
+  border-radius: var(--r-tarjeta);
+  padding: 30px 18px;
+}
+
+.reserva p {
+  margin: 0;
+  font: 700 1.55rem/1.1 var(--serif);
+  color: #fff;
 }
 
 /* ===== FOTOS DEL LOCAL ===== */
@@ -925,6 +1038,23 @@ footer {
 
   .estandar figure {
     aspect-ratio: 1 / 1;
+  }
+
+  .precios {
+    padding-block: 72px;
+  }
+
+  .lista ul {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .lista .destacado {
+    margin-top: 0;
+  }
+
+  .deco {
+    display: none;
   }
 
   form {

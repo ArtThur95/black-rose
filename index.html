@@ -75,20 +75,28 @@
       </div>
     </section>
 
-    <!-- PRECIOS -->
+    <!-- SERVICIOS Y PRECIOS -->
     <section id="precios" class="precios">
-      <div class="pizarra">
+      <svg class="deco tijera" viewBox="0 0 120 220" fill="none" stroke="url(#metalDeco)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <defs><linearGradient id="metalDeco" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7cdd3"/><stop offset=".5" stop-color="#da8c9c"/><stop offset="1" stop-color="#a65a6c"/></linearGradient></defs>
+        <circle cx="30" cy="172" r="22"/><circle cx="90" cy="172" r="22"/><path d="M42 154 84 12M78 154 36 12"/>
+      </svg>
+      <svg class="deco peine" viewBox="0 0 120 220" fill="none" stroke="url(#metalDeco)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="22" y="14" width="76" height="62" rx="10"/><path d="M32 76v120M46 76v120M60 76v120M74 76v120M88 76v120"/>
+      </svg>
+      <div class="lista">
+        <p class="sobre">Cuidado masculino</p>
         <h2>Nuestros servicios</h2>
         <p>Toca un servicio para reservarlo.</p>
         <ul>
-          <li><button data-servicio="Corte de pelo"><span><b>Corte de pelo</b><small>Tijera o máquina, con lavado</small></span><strong>$12.000</strong></button></li>
-          <li><button data-servicio="Barba"><span><b>Barba</b><small>Perfilado, recorte y aceite</small></span><strong>$8.000</strong></button></li>
-          <li><button data-servicio="Corte + barba"><span><b>Corte + barba</b><small>El combo de la casa</small></span><strong>$18.000</strong></button></li>
-          <li><button data-servicio="Afeitado a navaja"><span><b>Afeitado a navaja</b><small>Con toalla caliente</small></span><strong>$10.000</strong></button></li>
-          <li><button data-servicio="Corte niño"><span><b>Corte niño</b><small>Hasta 12 años, con paciencia</small></span><strong>$9.000</strong></button></li>
+          <li><button data-servicio="Corte de pelo"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16 18 3M16 16 6 3"/></svg><b>Corte de pelo</b><small>Tijera o máquina, con lavado</small><em>Valor</em><strong>$12.000</strong></button></li>
+          <li class="destacado"><button data-servicio="Corte + barba"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg><b>Corte + barba</b><small>El combo de la casa</small><em>Valor</em><strong>$18.000</strong></button></li>
+          <li><button data-servicio="Barba"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="6" rx="1.5"/><path d="M6 13v5M10 13v5M14 13v5M18 13v5"/></svg><b>Barba</b><small>Perfilado, recorte y aceite</small><em>Valor</em><strong>$8.000</strong></button></li>
+          <li><button data-servicio="Afeitado a navaja"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17 15 5l4 4L7 21z"/><path d="m15 5 2-2 4 4-2 2"/></svg><b>Afeitado a navaja</b><small>Con toalla caliente</small><em>Valor</em><strong>$10.000</strong></button></li>
+          <li><button data-servicio="Corte niño"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 14.5c1 1.6 2.2 2.3 3.5 2.3s2.5-.7 3.5-2.3"/></svg><b>Corte niño</b><small>Hasta 12 años, con paciencia</small><em>Valor</em><strong>$9.000</strong></button></li>
+          <li class="reserva"><p>¿Ya sabes cuál?</p><a class="boton" href="#contacto">Pedir hora</a></li>
         </ul>
       </div>
-      <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&q=70&auto=format&fit=crop" width="900" height="600" loading="lazy" alt="Máquinas, tijeras y peine sobre una mesa de pizarra">
     </section>
 
     <!-- FOTOS DEL LOCAL -->
