@@ -989,31 +989,100 @@ figcaption {
 /* ===== HORARIO ===== */
 .horario {
   text-align: center;
+  padding-block: 110px 90px;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 0%, rgba(94, 43, 58, .55), rgba(11, 11, 12, 0) 70%),
+    var(--negro-950);
+  border-top: 1px solid var(--negro-600);
 }
 
-table {
-  margin: auto;
-  width: min(560px, 100%);
-  border-collapse: collapse;
-  font-size: 1.15rem;
+.horario .sub {
+  margin: 0 auto 56px;
+  color: var(--plata-400);
 }
 
-th, td {
-  padding: 16px;
-  border-bottom: 2px solid var(--tinta);
+.dias {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  max-width: 1040px;
+  margin: 0 auto 48px;
 }
 
-th {
-  text-align: left;
+.dia {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 36px 22px 38px;
+  background: var(--negro-800);
+  border: 1.5px solid var(--negro-600);
+  border-radius: 26px 26px 26px 6px;
+  transition: border-color .2s, transform .2s;
 }
 
-td {
-  text-align: right;
+.dia:hover {
+  border-color: var(--rosa-700);
+  transform: translateY(-4px);
 }
 
-tr.hoy {
-  background: var(--tinta);
-  color: var(--papel);
+.dia b {
+  font: 700 1.55rem/1.1 var(--serif);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.dia em {
+  margin-top: 10px;
+  font-style: normal;
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--plata-400);
+}
+
+.dia strong {
+  font: 700 1.8rem/1 var(--serif);
+  font-variant-numeric: lining-nums;
+  color: var(--rosa-400);
+}
+
+/* el día de hoy se destaca como la tarjeta central de servicios */
+.dia.hoy {
+  position: relative;
+  background: var(--metal);
+  border-color: transparent;
+  box-shadow: 0 18px 60px rgba(218, 140, 156, .35), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+.dia.hoy::before {
+  content: "Hoy";
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #1a0d10;
+  color: var(--rosa-100);
+  font-size: .6rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.dia.hoy .icono {
+  border-color: rgba(26, 13, 16, .55);
+  color: #1a0d10;
+}
+
+.dia.hoy b,
+.dia.hoy strong {
+  color: #1a0d10;
+}
+
+.dia.hoy em {
+  color: rgba(26, 13, 16, .75);
 }
 
 /* ===== PREGUNTAS FRECUENTES ===== */
@@ -1342,6 +1411,10 @@ footer {
 
 /* ===== CELULAR ===== */
 @media (max-width: 800px) {
+  .dias {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
 
   #menu-boton {
     display: block;

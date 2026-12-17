@@ -48,7 +48,7 @@ document.querySelectorAll("[data-servicio]").forEach((fila) => fila.addEventList
 // Marca el día de hoy y avisa si está abierto (hora de Chile)
 const ahora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Santiago" }));
 const dia = ahora.getDay();
-document.querySelector(`tr[data-dias*="${dia}"]`).classList.add("hoy");
+document.querySelector(`.dia[data-dias*="${dia}"]`).classList.add("hoy");
 const cierra = dia === 6 ? 18 : 20;
 const abierto = dia !== 0 && ahora.getHours() >= 10 && ahora.getHours() < cierra;
 const estado = document.getElementById("estado");
