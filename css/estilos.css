@@ -239,6 +239,58 @@ nav a.boton {
   object-position: 72% 40%;
 }
 
+/* medallón giratorio a la altura del cuello de la barbera */
+.medallon {
+  position: absolute;
+  z-index: 2;
+  left: 73%;
+  top: 68%;
+  width: clamp(420px, 42vw, 600px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(247, 205, 211, .4);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(94, 43, 58, .7), rgba(11, 11, 12, .82) 72%);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 50px rgba(218, 140, 156, .35), inset 0 0 0 6px rgba(218, 140, 156, .07);
+  pointer-events: none;
+}
+
+.medallon-texto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: giro-medallon 22s linear infinite;
+}
+
+.medallon-texto text {
+  fill: var(--rosa-200, #f0b0bc);
+  font: 600 10.5px var(--sans);
+  letter-spacing: .2em;
+}
+
+.medallon img {
+  width: 40%;
+  height: auto;
+  object-fit: contain;
+  background: none;
+  filter: drop-shadow(0 0 10px rgba(218, 140, 156, .5));
+}
+
+@keyframes giro-medallon {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medallon-texto {
+    animation: none;
+  }
+}
+
 /* oscurece la izquierda (donde va el texto) y funde la base con el fondo de la página */
 .portada::after {
   content: "";
@@ -246,8 +298,8 @@ nav a.boton {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(0deg, var(--fondo) 0%, rgba(11, 11, 12, 0) 24%),
-    linear-gradient(90deg, rgba(11, 11, 12, .9) 0%, rgba(11, 11, 12, .6) 36%, rgba(11, 11, 12, 0) 66%);
+    linear-gradient(0deg, var(--negro-900) 0%, rgba(11, 11, 12, 0) 26%),
+    linear-gradient(90deg, rgba(11, 11, 12, .94) 0%, rgba(11, 11, 12, .62) 38%, rgba(11, 11, 12, 0) 68%);
 }
 
 .portada > div {
@@ -255,38 +307,39 @@ nav a.boton {
 }
 
 h1 {
-  font-size: clamp(2.5rem, 5.2vw, 4.8rem);
+  font-size: clamp(3rem, 6.4vw, 6rem);
   text-wrap: balance;
-  letter-spacing: -.02em;
+  letter-spacing: -.015em;
 }
 
 h1 em {
   font-style: normal;
   display: block;
-  background: var(--metal);
+  padding-right: .12em;
+  background: var(--metal-plano);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .bajada {
-  font-size: 1.15rem;
-  max-width: 36ch;
-  margin-bottom: 34px;
-  color: var(--texto-suave);
+  font-size: 1.1rem;
+  max-width: 38ch;
+  margin-bottom: 36px;
+  color: var(--plata-300);
 }
 
 .chapa {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 24px;
-  padding: 6px 16px;
-  border: 1px solid rgba(224, 154, 168, .45);
+  margin: 0 0 26px;
+  padding: 7px 18px;
+  border: 1px solid var(--rosa-700);
   border-radius: 999px;
-  background: rgba(224, 154, 168, .1);
-  color: var(--rosa-luz);
-  font-size: .9rem;
+  background: rgba(94, 43, 58, .35);
+  color: var(--rosa-100);
+  font-size: .78rem;
   font-weight: 500;
 }
 
@@ -708,6 +761,10 @@ footer {
     padding: 64px 6vw;
   }
 
+  .portada, .contacto {
+    grid-template-columns: 1fr;
+  }
+
   .portada {
     align-items: flex-end;
     min-height: 88svh;
@@ -720,11 +777,19 @@ footer {
 
   .portada::after {
     background:
-      linear-gradient(0deg, var(--fondo) 0%, rgba(11, 11, 12, .82) 42%, rgba(11, 11, 12, 0) 78%);
+      linear-gradient(0deg, var(--negro-900) 0%, rgba(11, 11, 12, .85) 44%, rgba(11, 11, 12, 0) 80%);
   }
 
   .enlace {
     margin: 12px 0 0;
+  }
+
+  .medallon {
+    left: auto;
+    right: -110px;
+    top: -2%;
+    width: 270px;
+    transform: none;
   }
 
   form {
