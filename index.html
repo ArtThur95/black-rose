@@ -132,14 +132,28 @@
     </section>
 
     <!-- FOTOS DEL LOCAL -->
-    <section id="local">
-      <h2>El local</h2>
-      <p class="intro">Sillones de cuero, pared de ladrillo y buena conversa.</p>
-      <div class="galeria">
-        <figure class="ancha"><img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=70&auto=format&fit=crop" loading="lazy" alt="Sillón de barbero de cuero negro junto a una pared de ladrillo"><figcaption>Tu silla</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1657105052497-f996284ffff8?w=700&q=70&auto=format&fit=crop" loading="lazy" alt="Barbero cortando con tijeras de entresacar y peine"><figcaption>A pulso</figcaption></figure>
-        <figure><img src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?w=700&q=70&auto=format&fit=crop" loading="lazy" alt="Barbero recortando una barba con tijeras"><figcaption>La barba</figcaption></figure>
-        <figure class="ancha"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=70&auto=format&fit=crop" loading="lazy" alt="Cliente sentado en el sillón mientras lo atienden" style="object-position: top"><figcaption>Sin apuro</figcaption></figure>
+    <section id="local" class="local">
+      <p class="sobre">El local</p>
+      <h2>Sillones de cuero, ladrillo y buena conversa</h2>
+      <div class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Fotos del local">
+        <div class="anillo">
+        <div class="inclinar">
+        <ul class="rotor" tabindex="0">
+          <li class="lamina" role="group" aria-roledescription="foto" aria-label="1 de 6"><figure><img src="img/carrusel-1.jpg" alt="Barbera secando y peinando el pelo de un cliente con secador y cepillo" style="object-position:50% 38%"><figcaption>El peinado</figcaption></figure></li>
+          <li class="lamina" role="group" aria-roledescription="foto" aria-label="2 de 6"><figure><img src="img/carrusel-2.jpg" alt="Barbera de pelo rosa poniendo una toalla caliente sobre el rostro de un cliente" style="object-position:50% 30%"><figcaption>Toalla caliente</figcaption></figure></li>
+          <li class="lamina" role="group" aria-roledescription="foto" aria-label="3 de 6"><figure><img src="img/carrusel-3.jpg" alt="Barbera mostrando el resultado del corte al cliente con un espejo de mano" style="object-position:50% 30%" loading="lazy"><figcaption>El espejo final</figcaption></figure></li>
+          <li class="lamina" role="group" aria-roledescription="foto" aria-label="4 de 6"><figure><img src="img/carrusel-4.jpg" alt="Barbera cortando el pelo a un cliente con tijera y peine" style="object-position:50% 28%" loading="lazy"><figcaption>A tijera</figcaption></figure></li>
+          <li class="lamina" role="group" aria-roledescription="foto" aria-label="5 de 6"><figure><img src="img/nosotros.jpg" alt="Barbera tatuada cortando el pelo a un cliente en la barbería" style="object-position:50% 30%" loading="lazy"><figcaption>El oficio</figcaption></figure></li>
+          <li class="lamina" role="group" aria-roledescription="foto" aria-label="6 de 6"><figure><img src="img/portada.jpg" alt="Barbera tatuada con los brazos cruzados en una barbería de luces rosa neón" style="object-position:72% 40%" loading="lazy"><figcaption>Nuestra casa</figcaption></figure></li>
+        </ul>
+        <span class="logo-centro" aria-hidden="true"><img src="img/emblema.png" width="480" height="545" alt=""></span>
+        </div>
+        </div>
+        <div class="mando">
+          <button type="button" class="flecha" data-dir="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <div class="puntos-car" aria-hidden="true"></div>
+          <button type="button" class="flecha" data-dir="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
       </div>
     </section>
 
