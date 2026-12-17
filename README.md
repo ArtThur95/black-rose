@@ -40,8 +40,8 @@ Landing page de una barbería ficticia, hecha como **proyecto de exhibición** d
 1. Clona el repositorio:
 
    ```bash
-   git clone https://github.com/ArtThur95/el-corte-barberia.git
-   cd el-corte-barberia
+   git clone https://github.com/ArtThur95/black-rose.git
+   cd black-rose
    git checkout dev
    ```
 
