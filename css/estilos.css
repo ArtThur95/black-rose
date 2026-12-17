@@ -381,6 +381,119 @@ h1 em {
   }
 }
 
+/* ===== NOSOTROS ===== */
+.nosotros {
+  padding-bottom: 40px;
+}
+
+.nosotros > h2 {
+  max-width: 20ch;
+  margin: 0 auto 56px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 0 auto 72px;
+  max-width: 1000px;
+  border-block: 1px solid var(--negro-600);
+}
+
+.cifras li {
+  padding: 30px 16px;
+  text-align: center;
+}
+
+.cifras li + li {
+  border-left: 1px solid var(--negro-600);
+}
+
+.cifras strong {
+  display: block;
+  font: 700 clamp(2.4rem, 4.4vw, 3.6rem)/1 var(--serif);
+  background: var(--metal-plano);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: .1em;
+  font-variant-numeric: lining-nums;
+}
+
+.cifras span {
+  display: block;
+  margin-top: 10px;
+  color: var(--plata-400);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.estandar {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 64px;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.estandar figure {
+  aspect-ratio: 4 / 5;
+  max-height: 600px;
+  border: 1px solid var(--rosa-700);
+  border-radius: var(--r-foto);
+  overflow: hidden;
+  box-shadow: 0 0 60px rgba(136, 72, 88, .25);
+}
+
+.estandar img {
+  object-position: 50% 30%;
+}
+
+.estandar h3 {
+  margin: 0 0 18px;
+  font: 700 clamp(1.9rem, 3.2vw, 2.6rem)/1.1 var(--serif);
+  color: #fff;
+}
+
+.estandar p {
+  margin: 0 0 24px;
+  color: var(--plata-300);
+}
+
+.puntos {
+  gap: 12px;
+  margin-bottom: 34px;
+}
+
+.puntos li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--plata-100);
+  font-weight: 500;
+}
+
+.puntos li::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--metal) center / 100% no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='11' cy='11' r='11'/%3E%3C/svg%3E");
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='11' cy='11' r='11'/%3E%3C/svg%3E");
+  box-shadow: 0 0 0 4px rgba(218, 140, 156, .18);
+}
+
+.estandar .enlace {
+  margin-left: 0;
+}
+
 /* ===== PRECIOS ===== */
 .precios {
   display: grid;
@@ -784,12 +897,34 @@ footer {
     margin: 12px 0 0;
   }
 
+  .cifras {
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 48px;
+  }
+
+  .cifras li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .cifras li:nth-child(n+3) {
+    border-top: 1px solid var(--negro-600);
+  }
+
+  .estandar {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
   .medallon {
     left: auto;
     right: -110px;
     top: -2%;
     width: 270px;
     transform: none;
+  }
+
+  .estandar figure {
+    aspect-ratio: 1 / 1;
   }
 
   form {
