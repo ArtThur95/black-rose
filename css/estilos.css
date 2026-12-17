@@ -1,10 +1,21 @@
 /* ===== COLORES Y AJUSTES GENERALES ===== */
 :root {
-  --papel: #f2e8d5;
-  --tinta: #1d1a17;
-  --rojo: #b3261e;
-  --azul: #1f3a5f;
-  --titulo: "Alfa Slab One", Georgia, serif;
+  /* Base oscura + rosa metálico. Los nombres viejos se mantienen y apuntan a la paleta nueva
+     mientras se rehace cada sección. */
+  --fondo: #0b0b0c;
+  --superficie: #151517;
+  --superficie-2: #1d1d20;
+  --texto: #ffffff;
+  --texto-suave: #b8b8be;
+  --rosa-luz: #f5cdd2;
+  --rosa: #e09aa8;
+  --rosa-sombra: #b76e79;
+  --metal: linear-gradient(135deg, var(--rosa-luz), var(--rosa) 50%, var(--rosa-sombra));
+  --papel: var(--fondo);
+  --tinta: var(--texto);
+  --rojo: var(--rosa);
+  --azul: var(--rosa-luz);
+  --titulo: "Poppins", system-ui, sans-serif;
 }
 
 * {
@@ -18,7 +29,7 @@ html {
 
 body {
   margin: 0;
-  font-family: "Work Sans", system-ui, sans-serif;
+  font-family: "Poppins", system-ui, sans-serif;
   line-height: 1.6;
   background: var(--papel);
   color: var(--tinta);
@@ -30,13 +41,13 @@ img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #d8ccb4;
+  background: var(--superficie);
 }
 
 h1, h2 {
   font-family: var(--titulo);
-  font-weight: 400;
-  line-height: 1.05;
+  font-weight: 700;
+  line-height: 1.1;
   margin: 0 0 18px;
 }
 
