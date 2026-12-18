@@ -75,4 +75,4 @@ Las fotos originales de mayor peso viven en `originales/`, una carpeta local que
 
 ## Demo
 
-<https://back-rose.vercel.app>
+<https://blackrose-barber.vercel.app>
