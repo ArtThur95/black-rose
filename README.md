@@ -75,6 +75,4 @@ Las fotos originales de mayor peso viven en `originales/`, una carpeta local que
 
 ## Demo
 
-<https://el-corte-barberia.vercel.app>
-
-> La demo sigue mostrando la versión anterior (*El Corte*) mientras el rediseño Black Rose no llegue a `main`.
+<https://back-rose.vercel.app>
