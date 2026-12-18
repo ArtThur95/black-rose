@@ -1537,6 +1537,14 @@ footer nav a:hover, .redes a:hover {
 }
 
 /* ===== CELULAR ===== */
+/* tablet: el sello sobre el brazo; x sale de la foto (72% del ancho + 4,62% de la altura de la portada) */
+@media (min-width: 801px) and (max-width: 1024px) {
+  .medallon {
+    left: calc(72% + 4.62svh - 3px);
+    top: 71.6%;
+  }
+}
+
 @media (max-width: 800px) {
   .dias {
     grid-template-columns: 1fr;
@@ -1639,16 +1647,31 @@ footer nav a:hover, .redes a:hover {
     object-position: 8% 50%;
   }
 
+  /* sobre el delantal; nunca más abajo que el borde superior del texto (370 px de alto + 80 de margen) */
   .medallon {
-    left: auto;
-    right: -40px;
-    top: 0;
+    left: calc(80% - 14.5svh);
+    top: min(55.5%, calc(100% - 160px - 23rem));
     width: 135px;
-    transform: none;
   }
 
   .llamada {
     min-height: 380px;
+  }
+
+  /* celulares angostos: el texto ocupa más alto (500 px), el sello va a la pared, a la izquierda de la cara */
+  @media (max-width: 440px) {
+    .medallon {
+      left: 21%;
+      top: max(60px, calc(100% - 147px - 31rem));
+      width: 110px;
+    }
+  }
+
+  /* y si la pantalla es muy baja el texto ocupa toda la portada y no queda lugar */
+  @media (max-width: 440px) and (max-height: 760px) {
+    .medallon {
+      display: none;
+    }
   }
 
   .columnas {
