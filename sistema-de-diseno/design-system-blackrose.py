@@ -1,4 +1,4 @@
-# Genera "Black Rose - Sistema de diseño.figcraft" con la misma estructura que el de MKT PLUS (5 páginas).
+# Genera "Black Rose - Sistema de diseño.figcraft" en 3 páginas: 1 Portada, 2 Fundamentos + detalles de marca + componentes, 3 Aplicación (desktop y móvil).
 # Uso: python3 design-system-blackrose.py [--forzar]   (necesita Pillow solo si cambias las imágenes)
 import json, zipfile, math, os, sys, hashlib, subprocess, re, zlib, struct
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -147,11 +147,11 @@ def lamina(pg, nombre, x, y, w, h, num, titulo, sub, fill=NEGRO):
     return a
 def etiqueta(p, s, x, y, w=600): T(p, s.upper(), x, y, 'Etiqueta', ROSA, w=w)
 
-# ================= 1. RESUMEN
-p1 = page('1 · Resumen', '#151518')
-def tile(x, nombre, claro):
+# ================= 1. PORTADA (es la miniatura del archivo: 16:9, como la portada de un archivo de Figma)
+p1 = page('1 · Portada', '#151518')
+def tile(p, x, y, nombre, claro):
     bg, card, fg, sub, linea = (HUESO, '#EAE5E1', NEGRO, NG['400'], '#D5CEC8') if claro else (NEGRO, NG['800'], BLANCO, PL['400'], NG['600'])
-    a = F(p1, nombre, x, 0, 960, 620, fill=bg, r=32, stroke=linea)
+    a = F(p, nombre, x, y, 960, 620, fill=bg, r=32, stroke=linea)
     LOGO_H(a, 40, 30, 1, claro=claro); T(a, nombre, 640, 44, 'Etiqueta', sub, w=280, align='right')
     filas = (('Negro', NG['900'], [NG[k] for k in ('900', '800', '700', '600', '500', '400')]), ('Plata', PL['200'], [PL[k] for k in ('50', '100', '200', '300', '400', '500')]),
              ('Rosa metálico', ROSA, [RS[k] for k in ('100', '200', '300', '400', '500', '600')]), ('Vino', VINO, [RS[k] for k in ('600', '700', '800', '900', '900', '900')]))
@@ -170,16 +170,20 @@ def tile(x, nombre, claro):
     c = F(a, 'Campo y tarjeta', 512, 344, 408, 232, fill=card, r=16)
     R(c, 20, 22, 368, 52, fill=NG['800'] if not claro else BLANCO, r=26, stroke=NG['500'], name='Buscador'); T(c, 'Buscar servicio…', 44, 36, 'Cuerpo', NG['300'], w=250)
     R(c, 20, 96, 368, 116, fill=VINO if not claro else NG['900'], r=18, stroke=ROSA_O, name='Tarjeta'); T(c, 'Corte + barba', 40, 112, 'H3', BLANCO, size=24, w=240); T(c, '$18.000', 40, 160, 'H4', ROSA_L, w=200)
-tile(0, 'SOBRE NEGRO · principal', False)
-tile(1000, 'SOBRE HUESO · impresos y fondos claros', True)
-a = F(p1, 'Proporción de color', 0, 660, 1960, 190, fill=NEGRO, r=32, stroke=NG['600'])
-T(a, 'Cuánto de cada color', 40, 28, 'H4', BLANCO, w=500)
-for x, w, c, t, f in ((40, 1316, NG['800'], '70 %  Negro: fondos y aire', PL['200']), (1356, 376, PL['300'], '20 %  Plata: estructura y texto', NEGRO), (1732, 188, ROSA, '10 %  Rosa', NEGRO)):
-    R(a, x, 76, w, 80, fill=c, name=t, stroke=NG['600']); T(a, t, x + 20, 106, 'Pequeño', f, w=w - 30)
+cv = F(p1, 'Portada', 0, 0, 1920, 1080, fill=NEGRO); COVER = cv
+FOTO(cv, 0, 0, 1920, 1080, '../img/portada.jpg', foco=(.72, .4), name='Foto')
+R(cv, 0, 0, 1920, 1080, g=gradN(((0, '#0B0B0CF7'), (.42, '#0B0B0CD0'), (.75, '#0B0B0C33'), (1, '#0B0B0C00')), 0, .5, 1, .5), name='Degradado lateral')
+R(cv, 0, 760, 1920, 320, g=gradN(((0, '#0B0B0C00'), (1, NEGRO)), .5, 0, .5, 1), name='Fundido inferior')
+LOGO(cv, 140, 120, 330, 'logo')
+T(cv, 'Sistema de diseño', 140, 520, 'Display', BLANCO, size=104, w=1100, lh=108)
+R(cv, 144, 664, 240, 6, g=metal(0, .5, 1, .5), r=3, name='Trazo metal')
+T(cv, 'Fundamentos · Detalles de marca · Componentes · Aplicación', 140, 706, 'Cuerpo L', PL['300'], w=1300, size=28, lh=36)
 
-# ================= 2. FUNDAMENTOS
-p2 = page('2 · Fundamentos', '#151518')
-a = lamina(p2, 'Color', 0, 0, 1600, 1100, '01', 'Color', 'El negro manda. La plata da la estructura y el rosa metálico marca lo importante.')
+# ================= 2. FUNDAMENTOS, DETALLES DE MARCA Y COMPONENTES (una página, 3 columnas de izquierda a derecha)
+p2 = page('2 · Fundamentos, marca y componentes', '#151518')
+for x, t, sub in ((0, 'Fundamentos', 'Color, tipografía, forma y espacio.'), (1700, 'Detalles de marca', 'Logo, metal y degradados, fotografía.'), (3400, 'Componentes', 'Botones, campos, etiquetas y tarjetas, sobre negro y sobre hueso.')):
+    T(p2, t, x, 40, 'Display', BLANCO, size=84, w=1600, lh=90); T(p2, sub, x, 150, 'Cuerpo L', PL['300'], w=1600); R(p2, x, 214, 1600, 4, g=metal(0, .5, 1, .5), r=2, name='Trazo ' + t)
+a = lamina(p2, 'Color', 0, 280, 1600, 1100, '01', 'Color', 'El negro manda. La plata da la estructura y el rosa metálico marca lo importante.')
 for fila, (n, ramp, y) in enumerate((('Negro', NG, 290), ('Plata', PL, 500), ('Rosa metálico', RS, 710))):
     etiqueta(a, n, 64, y)
     paso = 1472 / len(ramp)
@@ -189,12 +193,12 @@ etiqueta(a, 'Combinaciones aprobadas (contraste AA)', 64, 930)
 for j, (bg, fg, t) in enumerate(((NEGRO, PL['100'], 'Plata sobre negro'), (NEGRO, ROSA, 'Rosa sobre negro'), (ROSA, NEGRO, 'Negro sobre rosa'), (VINO, RS['100'], 'Rosa claro sobre vino'), (HUESO, NEGRO, 'Negro sobre hueso'))):
     assert contraste(bg, fg) >= 4.5, t
     x = 64 + j * 296; R(a, x, 958, 280, 70, fill=bg, r=16, stroke=NG['500'], name=t); T(a, t, x + 18, 972, 'Pequeño', fg, w=250); T(a, f'{contraste(bg, fg):.1f} : 1', x + 18, 998, 'Pequeño', fg, w=120)
-a = lamina(p2, 'Tipografía', 1700, 0, 1600, 1060, '02', 'Tipografía', 'Cormorant Garamond para títulos, como en BLACK ROSE. Montserrat para texto y botones, cercana a la de BARBERSHOP.')
+a = lamina(p2, 'Tipografía', 0, 1480, 1600, 1060, '02', 'Tipografía', 'Cormorant Garamond para títulos, como en BLACK ROSE. Montserrat para texto y botones, cercana a la de BARBERSHOP.')
 y = 290
 for k in ('Display', 'H1', 'H2', 'H3', 'H4', 'Cuerpo L', 'Cuerpo', 'Pequeño', 'Etiqueta', 'Botón'):
     s, w_, lh, ls = TIPOS[k]; T(a, k, 64, y + lh / 2 - 10, 'Pequeño', ROSA, w=180); T(a, f'{s} / {lh} · {w_}', 260, y + lh / 2 - 10, 'Pequeño', PL['400'], w=240)
     T(a, 'Forjamos estilo' if k == 'Display' else 'Cortamos las reglas' if k in ('H1', 'H2', 'H3') else 'CORTAMOS LAS REGLAS' if k in ('Etiqueta', 'Botón') else 'Un corte con carácter', 540, y, k, BLANCO, w=1000); y += lh + 26
-a = lamina(p2, 'Forma y espacio', 0, 1180, 1600, 780, '03', 'Forma y espacio', 'Esquinas amplias, bordes finos en carbón y un brillo rosa suave en lo que se destaca.')
+a = lamina(p2, 'Forma y espacio', 0, 2640, 1600, 780, '03', 'Forma y espacio', 'Esquinas amplias, bordes finos en carbón y un brillo rosa suave en lo que se destaca.')
 etiqueta(a, 'Radios', 64, 290)
 for j, (n, r) in enumerate((('Campo 14', 14), ('Tarjeta 20', 20), ('Foto 32', 32), ('Píldora 999', 60))):
     R(a, 64 + j * 180, 320, 150, 120, fill=VINO, r=r, stroke=ROSA_O, name=n); T(a, n, 64 + j * 180, 452, 'Pequeño', PL['200'], w=150, align='center')
@@ -205,9 +209,14 @@ etiqueta(a, 'Espaciado (base 8)', 64, 520)
 for j, e in enumerate((4, 8, 16, 24, 32, 48, 64, 96, 128)):
     x = 64 + sum((v + 56) for v in (4, 8, 16, 24, 32, 48, 64, 96, 128)[:j]); R(a, x, 556, e, e, fill=ROSA, name=f'Espacio {e}'); T(a, str(e), x, 696, 'Pequeño', PL['200'], w=50)
 
-# ================= 3. DETALLES DE MARCA
-p3 = page('3 · Detalles de marca', '#151518')
-a = lamina(p3, 'Logo', 0, 0, 1600, 1160, '04', 'Logo', 'Completo para portadas y firmas, emblema para íconos y sellos, y versiones de una tinta.')
+# --- Fundamentos: proporción de color (venía del Resumen)
+a = F(p2, 'Proporción de color', 0, 3520, 1600, 190, fill=NEGRO, r=32, stroke=NG['600'])
+T(a, 'Cuánto de cada color', 40, 28, 'H4', BLANCO, w=500)
+for x, w, c, t, f in ((40, 1064, NG['800'], '70 %  Negro: fondos y aire', PL['200']), (1104, 304, PL['300'], '20 %  Plata: estructura y texto', NEGRO), (1408, 152, ROSA, '10 %  Rosa', NEGRO)):
+    R(a, x, 76, w, 80, fill=c, name=t, stroke=NG['600']); T(a, t, x + 20, 106, 'Pequeño', f, w=w - 30)
+
+# --- Detalles de marca (columna 2)
+a = lamina(p2, 'Logo', 1700, 280, 1600, 1160, '04', 'Logo', 'Completo para portadas y firmas, emblema para íconos y sellos, y versiones de una tinta.')
 for j, (bg, k, borde) in enumerate(((NG['950'], 'logo', NG['600']), (HUESO, 'negro', '#D5CEC8'))):
     c = F(a, 'Logo sobre ' + ('negro' if j == 0 else 'hueso'), 64 + j * 748, 290, 724, 460, fill=bg, r=24, stroke=borde)
     LOGO_C(c, 724, 30, 400, k)
@@ -215,7 +224,7 @@ etiqueta(a, 'Emblema y una tinta', 64, 790)
 for j, (bg, k) in enumerate(((NG['950'], 'emblema'), (NG['950'], 'plata'), (NG['950'], 'rosa'), (HUESO, 'negro'))):
     c = F(a, 'Muestra ' + k, 64 + j * 372, 820, 352, 220, fill=bg, r=20, stroke=NG['600'] if bg != HUESO else '#D5CEC8')
     LOGO_C(c, 352, 22, 176, k)
-a = lamina(p3, 'Metal y degradados', 1700, 0, 1600, 880, '05', 'Metal y degradados', 'El brillo metálico es la firma: plata para la estructura y rosa para lo que importa.')
+a = lamina(p2, 'Metal y degradados', 1700, 1540, 1600, 880, '05', 'Metal y degradados', 'El brillo metálico es la firma: plata para la estructura y rosa para lo que importa.')
 for j, (n, g) in enumerate((('Metal rosa', metal(0, 0, 1, 1)), ('Plata', plata(0, 0, 1, 1)), ('Velo negro', velo(0, 0, 1, 1)))):
     R(a, 64 + j * 500, 290, 460, 220, g=g, r=24, name=n, stroke=NG['500']); T(a, n, 64 + j * 500, 526, 'H4', BLANCO, w=300)
 etiqueta(a, 'Detalles', 64, 590)
@@ -224,16 +233,15 @@ T(a, 'Trazo', 80, 668, 'Pequeño', PL['300'], w=200)
 R(a, 340, 625, 120, 120, r=60, stroke=ROSA_O, sw=14, name='Anillo'); T(a, 'Anillo del emblema', 340, 760, 'Pequeño', PL['300'], w=160)
 for j in range(3): R(a, 560 + j * 160, 640, 130, 2, fill=ROSA if j == 1 else PL['400'], name='Línea'); T(a, ('BARBERSHOP', 'BLACK ROSE', 'DESDE 2026')[j], 560 + j * 160, 660, 'Etiqueta', PL['200'], w=140, ls=34)
 T(a, 'Líneas finas con etiqueta, siempre en mayúsculas separadas', 560, 700, 'Pequeño', PL['300'], w=460)
-a = lamina(p3, 'Fotografía', 0, 1240, 1600, 1000, '06', 'Fotografía', 'Ambiente oscuro, luz neón rosa y ladrillo. Siempre con degradado para que el texto se lea.')
+a = lamina(p2, 'Fotografía', 1700, 2520, 1600, 1000, '06', 'Fotografía', 'Ambiente oscuro, luz neón rosa y ladrillo. Siempre con degradado para que el texto se lea.')
 FOTO(a, 64, 290, 700, 420, '../img/portada.jpg', r=24, foco=(.7, .4), name='Portada completa')
 c = F(a, 'Foto con degradado lateral', 800, 290, 736, 420, r=24)
 FOTO(c, 0, 0, 736, 420, '../img/portada.jpg', foco=(.7, .4)); R(c, 0, 0, 736, 420, g=gradN(((0, NG['950']), (.6, '#0B0B0CCC'), (1, '#0B0B0C00')), 0, .5, 1, .5), name='Degradado'); T(c, 'Forjamos estilo.', 36, 150, 'H2', BLANCO, w=420, size=44); T(c, 'Cortamos las reglas.', 36, 200, 'H2', ROSA, w=420, size=44)
 FOTO(a, 64, 740, 340, 130, '../img/portada.jpg', r=20, foco=(.72, .25), zoom=1.7, name='Recorte rostro'); FOTO(a, 420, 740, 340, 130, '../img/portada.jpg', r=20, foco=(.2, .5), zoom=1.3, name='Recorte local')
 T(a, 'Recortes: retrato y ambiente del local, ambos con el mismo tono rosado.', 800, 760, 'Cuerpo', PL['300'], w=700)
 
-# ================= 4. COMPONENTES
-p4 = page('4 · Componentes', '#151518')
-a = lamina(p4, 'Botones y campos', 0, 0, 1600, 700, '07', 'Botones y campos', 'Píldora con brillo rosa. Un solo botón principal por pantalla.')
+# --- Componentes (columna 3)
+a = lamina(p2, 'Botones y campos', 3400, 280, 1600, 700, '07', 'Botones y campos', 'Píldora con brillo rosa. Un solo botón principal por pantalla.')
 etiqueta(a, 'Variantes y estados', 64, 290)
 for j, k in enumerate(('Primario', 'Hover', 'Plata', 'Contorno', 'Oscuro', 'Desactivado')):
     BTN(a, 64 + j * 245, 326, 'Reservar hora', k, comp='Botón/' + k, w=222); T(a, k, 64 + j * 245, 390, 'Pequeño', PL['400'], w=222, align='center')
@@ -241,7 +249,7 @@ etiqueta(a, 'Campos', 64, 470)
 CAMPO(a, 64, 502, 'Nombre', 'Tu nombre', comp='Campo/Vacío'); CAMPO(a, 410, 502, 'Teléfono', '+56 9 1234 5678', True, comp='Campo/Activo')
 etiqueta(a, 'Etiquetas', 800, 470)
 CHIP(a, 800, 510, 'Abierto ahora, hasta las 20:00', True, comp='Etiqueta/Abierto'); CHIP(a, 1130, 510, 'Barba', comp='Etiqueta/Servicio'); CHIP(a, 1230, 510, 'Niños', comp='Etiqueta/Niños')
-a = lamina(p4, 'Tarjetas', 1700, 0, 1600, 1080, '08', 'Tarjetas', 'Carbón con borde fino para listar. Vino con borde rosa para destacar el servicio estrella.')
+a = lamina(p2, 'Tarjetas', 3400, 1080, 1600, 1080, '08', 'Tarjetas', 'Carbón con borde fino para listar. Vino con borde rosa para destacar el servicio estrella.')
 SERVICIO(a, 64, 290, 'Corte de pelo', 'Tijera o máquina, con lavado', '$12.000', comp='Servicio/Normal')
 SERVICIO(a, 448, 290, 'Corte + barba', 'El combo de la casa', '$18.000', True, comp='Servicio/Destacado')
 HORARIO(a, 832, 290, comp='Horario/Semana')
@@ -250,9 +258,12 @@ CITA(a, 64, 520, comp='Cita/Destacada')
 for j, (n, d, pr) in enumerate((('Barba', 'Perfilado, recorte y aceite', '$8.000'), ('Afeitado a navaja', 'Con toalla caliente', '$10.000'), ('Corte niño', 'Hasta 12 años, con paciencia', '$9.000'))):
     SERVICIO(a, 64 + j * 384, 790, n, d, pr, comp='Servicio/' + n)
 
-# ================= 5. APLICACIÓN
-p5 = page('5 · Aplicación', '#151518')
-d = F(p5, 'Desktop · inicio', 0, 0, 1440, 2000, fill=NEGRO)
+tile(p2, 3400, 2260, 'SOBRE NEGRO · principal', False)
+tile(p2, 3400, 2980, 'SOBRE HUESO · impresos y fondos claros', True)
+
+# ================= 3. APLICACIÓN (frame desktop y frame móvil)
+p3 = page('3 · Aplicación', '#151518')
+d = F(p3, 'Desktop · inicio', 0, 0, 1440, 2000, fill=NEGRO)
 FOTO(d, 0, 0, 1440, 800, '../img/portada.jpg', foco=(.72, .4), name='Foto portada')
 R(d, 0, 0, 1440, 800, g=gradN(((0, '#0B0B0CF2'), (.4, '#0B0B0C99'), (.7, '#0B0B0C00')), 0, .5, 1, .5), name='Degradado lateral'); R(d, 0, 560, 1440, 240, g=gradN(((0, '#0B0B0C00'), (1, NEGRO)), .5, 0, .5, 1), name='Fundido inferior')
 R(d, 0, 0, 1440, 92, fill='#0B0B0CB8', name='Encabezado'); R(d, 0, 92, 1440, 1, fill=NG['600'], name='Línea encabezado')
@@ -271,7 +282,7 @@ etiqueta(d, 'Cuándo venir', 100, 1440); HORARIO(d, 100, 1472); CITA(d, 560, 147
 R(d, 0, 1740, 1440, 260, fill=NG['950'], name='Cierre'); R(d, 0, 1740, 1440, 1, fill=NG['600'], name='Línea')
 LOGO(d, 100, 1778, 130, 'emblema'); T(d, 'Aparta tu silla', 260, 1790, 'H1', BLANCO, size=52, w=600, lh=56); BTN(d, 260, 1866, 'Pedir hora', 'Primario', w=200)
 PIE_LAMINA(d, 100, 1930, 1240)
-m = F(p5, 'Móvil · inicio', 1540, 0, 390, 1700, fill=NEGRO)
+m = F(p3, 'Móvil · inicio', 1540, 0, 390, 1700, fill=NEGRO)
 FOTO(m, 0, 0, 390, 640, '../img/portada.jpg', foco=(.8, .3), name='Foto portada')
 R(m, 0, 0, 390, 640, g=gradN(((0, '#0B0B0C00'), (.45, '#0B0B0CCC'), (1, NEGRO)), .5, 0, .5, 1), name='Degradado'); R(m, 0, 0, 390, 64, fill='#0B0B0CB8', name='Encabezado')
 LOGO_H(m, 20, 10, .85); R(m, 322, 14, 48, 36, fill=None, r=18, stroke=ROSA_O, sw=1.5, name='Menú'); R(m, 336, 28, 20, 2, fill=ROSA_L, name='línea'); R(m, 336, 36, 20, 2, fill=ROSA_L, name='línea')
@@ -293,4 +304,8 @@ assert all(c in N for n in N.values() for c in n.get('children', [])), 'hijo hu�
 with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
     z.writestr("document.json", json.dumps(doc, ensure_ascii=False)); z.writestr("versions/index.json", json.dumps({"versions": []}))
     for k, (b, _, _) in IMGS.items(): z.writestr('images/' + k, b)
+cli = '/Applications/FigCraft.app/Contents/MacOS/figcraft-cli'; guion = OUT + '.guion.json'
+json.dump([{"command": "object.setThumbnail", "params": {"id": COVER}}], open(guion, 'w'))
+r = subprocess.run([cli, 'run', '--in', OUT, '--out', OUT, '--in-place', guion], capture_output=True, text=True); os.remove(guion)
+print('miniatura:', (r.stdout.strip() or r.stderr.strip())[:300])
 print('ok', len(N), 'nodos,', len(STY), 'estilos,', sum(n['type'] == 'component' for n in N.values()), 'componentes,', len(IMGS), 'imágenes')
